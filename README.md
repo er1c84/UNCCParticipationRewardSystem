@@ -1,4 +1,4 @@
-﻿# Project Name
+﻿# Group One Project
 
 ## Team Members
 - Contributor 1 - Contributor 1
