@@ -21,22 +21,38 @@ public class StudentService : IStudentService
                 throw new Exception("Student already exists");
             }
         }
+    }
 
+    public Student? FindStudent(int studentId)
+    {
+        foreach (Student st in _students)
+        {
+            if (st.StudentId == studentId)
+            {
+                return st;
+            }
+        }
+
+        return null;
+    }
+
+    public void RemoveStudent(int studentId)
+    {
+        Student  student = FindStudent(studentId);
+        if (student != null)
+        {
+            _students.Remove(student);
+        }
+    }
+
+    public void UpdateStudentPoints(int studentId, int points)
+    {
+        Student  student = FindStudent(studentId);
+        if (student == null)
+        {
+            throw new NotImplementedException();
+        }
         
-    }
-
-    public Student FindStudent(int studentId)
-    {
-        
-    }
-
-    public void RemoveStudent(string studentId)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void UpdateStudentPoints(string studentId, int points)
-    {
-        throw new NotImplementedException();
+        student.AddPoints(points);
     }
 }
