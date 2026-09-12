@@ -11,12 +11,12 @@ public class Program
         IStudentService studentService = new StudentService();
 
         Student student1 = new Student(
-            "1001",
+            1001,
             "er1c84",
             "redacted-7021fab7d7@example.com");
 
         Student student2 = new Student(
-            "1002",
+            1002,
             "Contributor 1",
             "redacted-4a57730dd2@example.com");
 
@@ -30,7 +30,7 @@ public class Program
 
         Console.WriteLine("=== READ ONE ===");
 
-        Student foundStudent = studentService.FindStudent("1001");
+        Student foundStudent = studentService.FindStudent(1001);
 
         Console.WriteLine(
             $"ID: {foundStudent.StudentId}");
@@ -56,9 +56,9 @@ public class Program
 
         Console.WriteLine("=== UPDATE ===");
 
-        studentService.UpdateStudentPoints("1001", 25);
+        studentService.UpdateStudentPoints(1001, 25);
 
-        Student updatedStudent = studentService.FindStudent("1001");
+        Student updatedStudent = studentService.FindStudent(1001);
 
         Console.WriteLine(
             $"{updatedStudent.Name} now has " +
@@ -67,7 +67,7 @@ public class Program
 
         Console.WriteLine("=== DELETE ===");
 
-        studentService.RemoveStudent("1002");
+        studentService.RemoveStudent(1002);
 
         Console.WriteLine("Student 1002 was removed.");
         Console.WriteLine("Remaining students:");
