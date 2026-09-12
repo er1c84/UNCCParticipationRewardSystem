@@ -1,0 +1,36 @@
+﻿using GroupOneProject.Domain;
+
+namespace GroupOneProject.Contracts;
+
+public interface IStudentService
+{
+    /// <summary>
+    /// Adds a Student object to the list of students
+    /// </summary>
+    /// <param name="student">The student object being added to the list</param>
+    /// <exception cref="ArgumentException">Thrown when the student already exists in the collection</exception>
+    void AddStudent(Student student);
+    
+    /// <summary>
+    /// Retrieves a specific Student using a unique identifier
+    /// </summary>
+    /// <param name="studentId">The unique globally unique identifier (GUID) of the student.</param>
+    /// <returns>The matching <see cref="Student"/> object, or <see langword="null"/> if not found.</returns>
+    /// <exception cref="ArgumentException">Thrown when the StudentId is empty.</exception>
+    Student FindStudent(string studentId);
+
+    /// <summary>
+    /// Adds the Points amount to the Student object specified by the StudentID unique identfier.
+    /// </summary>
+    /// <param name="studentId">The unique globally unique identifier (GUID) of the customer.</param>
+    /// <param name="points">Amount of points to be added to the Student's Points</param>
+    /// <exception cref="ArgumentException">Thrown when the studentId is empty.</exception>
+    void UpdateStudentPoints(string studentId, int points);
+
+    /// <summary>
+    /// Deletes the Student obejct correlated to the StudentId from the collection
+    /// </summary>
+    /// <param name="studentId">The unique globally unique identifier (GUID) of the customer.</param>
+    /// <exception cref="ArgumentException">Thrown when the studentId is empty.</exception>
+    void RemoveStudent(string studentId);
+}
