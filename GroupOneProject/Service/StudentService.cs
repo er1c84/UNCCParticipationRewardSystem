@@ -3,8 +3,14 @@ using GroupOneProject.Domain;
 
 namespace GroupOneProject.Service;
 
+/// <summary>
+/// Implement IStudentService to facilitate CRUD operations on a collection of Student objects
+/// </summary>
 public class StudentService : IStudentService
 {
+    /// <summary>
+    ///  list of student objects
+    /// </summary>
     private List<Student> _students;
     
     public StudentService()
@@ -21,6 +27,12 @@ public class StudentService : IStudentService
                 throw new Exception("Student already exists");
             }
         }
+    }
+
+    public IReadOnlyList<Student> GetAllStudents()
+    {
+        IReadOnlyList<Student> retList = _students;
+        return retList;
     }
 
     public Student? FindStudent(int studentId)
