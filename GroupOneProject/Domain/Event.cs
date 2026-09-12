@@ -5,9 +5,29 @@ public class Event
     int EventId { get; }
     public string EventName { get; private set; }
     private List<int> Organizations;
-    
-    Event(int  eventId, string eventName,  List<int> organizations)
+
+    Event(int eventId, string eventName, List<int> organizations)
     {
+        if (eventId < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(eventId));
+        }
+
+        if (String.IsNullOrEmpty(eventName))
+        {
+            throw new ArgumentNullException(nameof(eventName));
+        }
+
+        if (organizations == null)
+        {
+            throw new ArgumentNullException(nameof(organizations));
+        }
+
+        if (organizations.Count <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(organizations));
+        }
+
         EventId = eventId;
         EventName = eventName;
         Organizations = organizations;
@@ -31,3 +51,4 @@ public class Event
             locationInVenue
         );
     }
+}
