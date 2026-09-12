@@ -3,8 +3,14 @@ using GroupOneProject.Domain;
 
 namespace GroupOneProject.Service;
 
+/// <summary>
+/// Implements IStudent Service which facilitates CRUD operations on a collection of Student objects
+/// </summary>
 public class StudentService : IStudentService
 {
+    /// <summary>
+    /// private collection of Student objects
+    /// </summary>
     private readonly List<Student> _students;
 
     public StudentService()
