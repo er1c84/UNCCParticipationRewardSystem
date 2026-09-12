@@ -11,7 +11,7 @@ public class Student
 
     public Student(int studentId, string name, string email)
     {
-        if (string.IsNullOrWhiteSpace(studentId))
+        if (studentId <= 0)
         {
             throw new ArgumentException("Student ID cannot be empty.");
         }
