@@ -3,7 +3,7 @@
 public class Event
 {
     int EventId { get; }
-    string EventName { get; }
+    public string EventName { get; private set; }
     private List<int> Organizations;
     
     Event(int  eventId, string eventName,  List<int> organizations)
