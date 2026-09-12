@@ -17,7 +17,7 @@ public interface IStudentService
     /// <param name="studentId">The unique globally unique identifier (GUID) of the student.</param>
     /// <returns>The matching <see cref="Student"/> object, or <see langword="null"/> if not found.</returns>
     /// <exception cref="ArgumentException">Thrown when the StudentId is empty.</exception>
-    Student FindStudent(string studentId);
+    Student FindStudent(int studentId);
 
     /// <summary>
     /// Adds the Points amount to the Student object specified by the StudentID unique identfier.
