@@ -5,7 +5,7 @@ namespace GroupOneProject.Service;
 
 public class StudentService : IStudentService
 {
-    private IReadOnlyList<Student> _students;
+    private List<Student> _students;
     
     public StudentService()
     {
@@ -14,6 +14,14 @@ public class StudentService : IStudentService
 
     public void AddStudent(Student student)
     {
+        foreach (Student st in _students)
+        {
+            if (st == student)
+            {
+                throw new Exception("Student already exists");
+            }
+        }
+
         
     }
 
