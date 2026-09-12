@@ -15,11 +15,16 @@ public class Activity
     {
         if (eventId <= 0) throw new ArgumentOutOfRangeException(nameof(eventId));
         if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Activity name is empty", nameof(name));
-        if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Activity description is empty", nameof(description));
-        EventId = eventId;
-        if (pointValue >= 1) PointValue = pointValue ?? 0;
-        else PointValue = 10;
+        if (string.IsNullOrWhiteSpace(description)) throw new ArgumentException("Activity description is empty", nameof(description));
+        if (pointValue <= 0) throw new ArgumentOutOfRangeException(nameof(pointValue));
+        if (startTime != null ^  endTime != null)
+        {
+            throw new ArgumentException("Activity start and end time both must be specified if one is input", nameof(startTime));
+        }
+        if (endTime != null && endTime <= startTime) throw new ArgumentOutOfRangeException(nameof(endTime));
         
+        EventId = eventId;
+        PointValue = pointValue ?? 10;
         Name = name;
         Description = description;
         StartTime = startTime;

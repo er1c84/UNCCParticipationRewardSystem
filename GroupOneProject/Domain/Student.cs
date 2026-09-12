@@ -4,14 +4,14 @@ namespace GroupOneProject.Domain;
 
 public class Student
 {
-    public string StudentId { get; }
+    public int StudentId { get; }
     public string Name { get; }
     public string Email { get; }
     public int Points { get; private set; }
 
-    public Student(string studentId, string name, string email)
+    public Student(int studentId, string name, string email)
     {
-        if (string.IsNullOrWhiteSpace(studentId))
+        if (studentId <= 0)
         {
             throw new ArgumentException("Student ID cannot be empty.");
         }
