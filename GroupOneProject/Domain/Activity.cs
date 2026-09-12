@@ -2,12 +2,19 @@
 
 public class Activity
 {
+    /// <summary>Publicly gets the associated unique event id.</summary>
     public int EventId { get; private set; }
+    /// <summary>Publicly gets the point value of the activity</summary>
     public int PointValue { get; private set; }
+    /// <summary>Publicly gets the activity name.</summary>
     public String Name { get; private set; }
+    /// <summary>Publicly gets the activity description.</summary>
     public String Description { get; private set; }
+    /// <summary>Publicly gets the activity start time.</summary>
     public DateTime? StartTime { get; private set; }
+    /// <summary>Publicly gets the activity end time.</summary>
     public DateTime? EndTime { get; private set; }
+    /// <summary>Publicly gets the location in the venue.</summary>
     public String? LocationInVenue { get; private set; }
     
     /// <summary>
