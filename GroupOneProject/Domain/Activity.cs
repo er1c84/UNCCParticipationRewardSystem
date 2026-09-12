@@ -9,7 +9,24 @@ public class Activity
     public DateTime? StartTime { get; private set; }
     public DateTime? EndTime { get; private set; }
     public String? LocationInVenue { get; private set; }
-
+    
+    /// <summary>
+    /// Creates a new Activity.
+    /// </summary>
+    /// <param name="eventId">The unique global identifier (GUID) of the event.</param>
+    /// <param name="pointValue">The points that would be given to a student that participates in the activity.</param>
+    /// <param name="name">The name of the activity.</param>
+    /// <param name="description">The description of the activity.</param>
+    /// <param name="startTime">The start time of the activity.</param>
+    /// <param name="endTime">The end time of the activity.</param>
+    /// <param name="locationInVenue">The location of the activity within the event.</param>
+    /// <exception cref="ArgumentException">
+    /// Thrown when activity name is empty, activity description is empty,
+    /// or if only one activity start or end time is specified.
+    /// </exception>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// Thrown when event id is less than one, point value is less than 1, or end time is not later than start time.
+    /// </exception>
     public Activity(int eventId, int? pointValue,  String name, String description, 
         DateTime? startTime, DateTime? endTime,  String? locationInVenue)
     {
