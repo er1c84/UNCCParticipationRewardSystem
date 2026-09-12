@@ -16,7 +16,7 @@ public class Event
     /// </summary>
     public string EventName { get; private set; }
 
-    private List<int> Organizations;
+    private List<int> OrganizationIds;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Event"/> class.
@@ -34,7 +34,7 @@ public class Event
     /// Thrown when <paramref name="eventName"/> or
     /// <paramref name="organizations"/> is null.
     /// </exception>
-    public Event(int eventId, string eventName, List<int> organizations)
+    public Event(int eventId, string eventName, List<int> organizationIds)
     {
         if (eventId < 0)
         {
@@ -46,19 +46,19 @@ public class Event
             throw new ArgumentNullException(nameof(eventName));
         }
 
-        if (organizations == null)
+        if (organizationIds == null)
         {
-            throw new ArgumentNullException(nameof(organizations));
+            throw new ArgumentNullException(nameof(organizationIds));
         }
 
-        if (organizations.Count <= 0)
+        if (organizationIds.Count <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(organizations));
+            throw new ArgumentOutOfRangeException(nameof(organizationIds));
         }
 
         EventId = eventId;
         EventName = eventName;
-        Organizations = organizations;
+        OrganizationIds = organizationIds;
         
         CreateActivity("Attend", "Attend the event", EventId);
     }
