@@ -23,16 +23,16 @@ public class Event
     /// </summary>
     /// <param name="eventId">The unique identifier of the event.</param>
     /// <param name="eventName">The name of the event.</param>
-    /// <param name="organizations">
+    /// <param name="organizationIds">
     /// The organizations associated with the event.
     /// </param>
     /// <exception cref="ArgumentOutOfRangeException">
     /// Thrown when <paramref name="eventId"/> is negative or when
-    /// <paramref name="organizations"/> is empty.
+    /// <paramref name="organizationIds"/> is empty.
     /// </exception>
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="eventName"/> or
-    /// <paramref name="organizations"/> is null.
+    /// <paramref name="organizationIds"/> is null.
     /// </exception>
     public Event(int eventId, string eventName, List<int> organizationIds)
     {
