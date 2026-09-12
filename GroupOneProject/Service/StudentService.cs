@@ -39,10 +39,12 @@ public class StudentService : IStudentService
     public void RemoveStudent(int studentId)
     {
         Student  student = FindStudent(studentId);
-        if (student != null)
+        if (student == null)
         {
-            _students.Remove(student);
+            throw new NotImplementedException("Student not found");
         }
+        
+        throw new NotImplementedException();
     }
 
     public void UpdateStudentPoints(int studentId, int points)
@@ -50,7 +52,7 @@ public class StudentService : IStudentService
         Student  student = FindStudent(studentId);
         if (student == null)
         {
-            throw new NotImplementedException();
+            throw new NotImplementedException("Student not found");
         }
         
         student.AddPoints(points);
