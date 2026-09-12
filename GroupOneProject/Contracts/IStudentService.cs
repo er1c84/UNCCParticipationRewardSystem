@@ -2,7 +2,10 @@
 
 namespace GroupOneProject.Contracts;
 
-public interface IStudentService
+/// <summary>
+/// Facilitates CRUD operations on a collection of Student objects
+/// </summary>
+interface IStudentService
 {
     /// <summary>
     /// Adds a Student object to the list of students
@@ -12,9 +15,15 @@ public interface IStudentService
     void AddStudent(Student student);
     
     /// <summary>
+    /// Returns a copy list of all student objects
+    /// </summary>
+    /// <returns> Returns a copy list of all student objects</returns>
+    IReadOnlyList<Student> GetAllStudents();
+    
+    /// <summary>
     /// Retrieves a specific Student using a unique identifier
     /// </summary>
-    /// <param name="studentId">The unique globally unique identifier (GUID) of the student.</param>
+    /// <param name="studentId">The unique global identifier (GUID) of the student.</param>
     /// <returns>The matching <see cref="Student"/> object, or <see langword="null"/> if not found.</returns>
     /// <exception cref="ArgumentException">Thrown when the StudentId is empty.</exception>
     Student? FindStudent(int studentId);
@@ -28,7 +37,7 @@ public interface IStudentService
     void UpdateStudentPoints(int studentId, int points);
 
     /// <summary>
-    /// Deletes the Student obejct correlated to the StudentId from the collection
+    /// Deletes the Student object correlated to the StudentId from the collection
     /// </summary>
     /// <param name="studentId">The unique globally unique identifier (GUID) of the customer.</param>
     /// <exception cref="ArgumentException">Thrown when the studentId is empty.</exception>
