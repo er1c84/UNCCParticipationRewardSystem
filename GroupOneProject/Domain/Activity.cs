@@ -10,11 +10,16 @@ public class Activity
     public DateTime? EndTime { get; private set; }
     public String? LocationInVenue { get; private set; }
 
-    public Activity(int eventId, int pointValue,  String name, String description, 
+    public Activity(int eventId, int? pointValue,  String name, String description, 
         DateTime? startTime, DateTime? endTime,  String? locationInVenue)
     {
+        if (eventId <= 0) throw new ArgumentOutOfRangeException(nameof(eventId));
+        if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Activity name is empty", nameof(name));
+        if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Activity description is empty", nameof(description));
         EventId = eventId;
-        PointValue = pointValue;
+        if (pointValue >= 1) PointValue = pointValue ?? 0;
+        else PointValue = 10;
+        
         Name = name;
         Description = description;
         StartTime = startTime;
