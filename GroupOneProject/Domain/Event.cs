@@ -2,6 +2,7 @@
 
 public class Event
 {
+    
     int EventId { get; }
     public string EventName { get; private set; }
     private List<int> Organizations;
