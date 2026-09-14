@@ -7,24 +7,12 @@ namespace GroupOneProject.Domain;
 /// </summary>
 public class Student
 {
-    /// <summary>
-    /// Gets the student's unique identifier.
-    /// </summary>
     public int StudentId { get; }
 
-    /// <summary>
-    /// Gets the student's name.
-    /// </summary>
     public string Name { get; }
 
-    /// <summary>
-    /// Gets the student's email address.
-    /// </summary>
     public string Email { get; }
 
-    /// <summary>
-    /// Gets the total points earned by the student.
-    /// </summary>
     public int Points { get; private set; }
 
     /// <summary>

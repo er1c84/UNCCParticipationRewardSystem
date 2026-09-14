@@ -6,15 +6,9 @@
 /// </summary>
 public class Event
 {
-    /// <summary>
-    /// Gets the unique identifier of the event.
-    /// </summary>
     public int EventId { get; }
 
-    /// <summary>
-    /// Gets or sets the name of the event.
-    /// </summary>
-    public string EventName { get; private set; }
+    public string EventName { get; }
 
     private List<int> OrganizationIds;
 

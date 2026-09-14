@@ -8,9 +8,6 @@ namespace GroupOneProject.Service;
 /// </summary>
 public class StudentService : IStudentService
 {
-    /// <summary>
-    /// private collection of Student objects
-    /// </summary>
     private readonly List<Student> _students;
 
     public StudentService()
