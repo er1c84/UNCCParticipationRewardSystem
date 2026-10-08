@@ -21,21 +21,27 @@ public class Student
     /// <param name="studentId">The student's unique identifier.</param>
     /// <param name="name">The student's name.</param>
     /// <param name="email">The student's email address.</param>
+    /// <exception cref="ArgumentException">
+    /// Thrown when the student identifier is empty.
+    /// </exception>
+    /// <exception cref="ArgumentNullException">
+    /// Thrown when <paramref name="name"/> or <paramref name="email"/> is null.
+    /// </exception>
     public Student(int studentId, string name, string email)
     {
         if (studentId <= 0)
         {
-            throw new ArgumentException("Student ID cannot be empty.");
+            throw new ArgumentException("Student ID cannot be empty.", nameof(studentId));
         }
 
         if (string.IsNullOrWhiteSpace(name))
         {
-            throw new ArgumentException("Name cannot be empty.");
+            throw new ArgumentNullException(nameof(name));
         }
 
         if (string.IsNullOrWhiteSpace(email))
         {
-            throw new ArgumentException("Email cannot be empty.");
+            throw new ArgumentNullException(nameof(email));
         }
 
         StudentId = studentId;
