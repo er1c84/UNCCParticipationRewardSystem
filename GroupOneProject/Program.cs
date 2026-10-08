@@ -107,5 +107,34 @@ public class Program
         {
             Console.WriteLine($"Rejected: {exception.Message}");
         }
+        
+        Console.WriteLine("\n=== ORGANIZATION SERVICE TESTING ===");
+        
+        //Quick organization service test
+        Organization org1 = new Organization(Guid.NewGuid(), "Debate Club", "redacted-ac6390a964@example.com");
+        Organization org2 = new Organization(Guid.NewGuid(), "UNC Football", "redacted-d5426bd6a1@example.com");
+
+        //create/add
+        IOrganizationService orgService = new OrganizationService();
+        orgService.AddOrganization(org1);
+        orgService.AddOrganization(org2);
+
+        //get all
+        foreach (Organization org in orgService.GetAllOrganizations())
+        {
+            Console.WriteLine("Org: " + org.Name + " " + org.Email + " " + org.OrganizationId);
+        }
+        
+        //get 1
+        Console.WriteLine("Finding org 1: " + orgService.FindOrganization(org1.OrganizationId).Name);
+        
+        //remove
+        orgService.RemoveOrganization(org2.OrganizationId);
+        Console.WriteLine("all orgs after removal: ");
+        foreach (Organization org in orgService.GetAllOrganizations())
+        {
+            Console.WriteLine("Org: " + org.Name + " " + org.Email + " " + org.OrganizationId);
+        }
+        
     }
 }
