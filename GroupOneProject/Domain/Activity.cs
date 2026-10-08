@@ -16,7 +16,9 @@ public class Activity
     /// </summary>
     /// <param name="eventId">The unique global identifier (GUID) of the event.</param>
     /// <param name="activityId">The unique global identifier (GUID) of the new activity.</param>
-    /// <param name="pointValue">The points that would be given to a student that participates in the activity.</param>
+    /// <param name="pointValue">
+    /// The points that would be given to a student that participates in the activity. (default=10)
+    /// </param>
     /// <param name="name">The name of the activity.</param>
     /// <param name="description">The description of the activity.</param>
     /// <param name="startTime">The start time of the activity.</param>
@@ -29,8 +31,8 @@ public class Activity
     /// <exception cref="ArgumentOutOfRangeException">
     /// Thrown when event id is less than one, point value is less than 1, or end time is not later than start time.
     /// </exception>
-    public Activity(Guid eventId, Guid activityId, int? pointValue,  String name, String description, 
-        DateTime? startTime, DateTime? endTime,  String? locationInVenue)
+    public Activity(Guid eventId, Guid activityId,  String name, String description,  int pointValue = 10,
+        DateTime? startTime = null, DateTime? endTime = null,  String? locationInVenue = null)
     {
         if (activityId == Guid.Empty)
         {
@@ -47,7 +49,7 @@ public class Activity
         
         EventId = eventId;
         ActivityId = activityId;
-        PointValue = pointValue ?? 10;
+        PointValue = pointValue;
         Name = name;
         Description = description;
         StartTime = startTime;
