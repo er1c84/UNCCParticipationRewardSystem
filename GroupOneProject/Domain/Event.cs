@@ -6,35 +6,35 @@
 /// </summary>
 public class Event
 {
-    public int EventId { get; }
+    public Guid EventId { get; }
 
     public string EventName { get; }
 
-    private List<int> OrganizationIds;
+    private List<Guid> OrganizationIds;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Event"/> class.
     /// </summary>
-    /// <param name="eventId">The unique identifier of the event.</param>
+    /// <param name="eventId">The unique global identifier (GUID) of the new event.</param>
     /// <param name="eventName">The name of the event.</param>
     /// <param name="organizationIds">
     /// The organizations associated with the event.
     /// </param>
+    /// <exception cref="ArgumentException">
+    /// Thrown when the event identifier is empty.
+    /// </exception>
     /// <exception cref="ArgumentOutOfRangeException">
-    /// Thrown when <paramref name="eventId"/> is negative or when
-    /// <paramref name="organizationIds"/> is empty.
+    /// Thrown when <paramref name="organizationIds"/> is empty
     /// </exception>
     /// <exception cref="ArgumentNullException">
-    /// Thrown when <paramref name="eventName"/> or
-    /// <paramref name="organizationIds"/> is null.
+    /// Thrown when <paramref name="eventName"/> or <paramref name="organizationIds"/> is null.
     /// </exception>
-    public Event(int eventId, string eventName, List<int> organizationIds)
+    public Event(Guid eventId, string eventName, List<Guid> organizationIds)
     {
-        if (eventId < 0)
+        if (eventId == Guid.Empty)
         {
-            throw new ArgumentOutOfRangeException(nameof(eventId));
+            throw new ArgumentException("An event identifier is required.", nameof(eventId));
         }
-
         if (String.IsNullOrEmpty(eventName))
         {
             throw new ArgumentNullException(nameof(eventName));
@@ -54,7 +54,7 @@ public class Event
         EventName = eventName;
         OrganizationIds = organizationIds;
         
-        CreateActivity("Attend", "Attend the event", EventId);
+        CreateActivity("Attend", "Attend the event");
     }
 
     /// <summary>
@@ -83,6 +83,7 @@ public class Event
     {
         return new Activity(
             EventId,
+            Guid.NewGuid(),
             pointValue,
             name,
             description,

@@ -2,7 +2,8 @@
 
 public class Activity
 {
-    public int EventId { get; }
+    public Guid EventId { get; }
+    public Guid ActivityId { get; }
     public int PointValue { get; }
     public String Name { get; }
     public String Description { get; }
@@ -14,6 +15,7 @@ public class Activity
     /// Creates a new Activity.
     /// </summary>
     /// <param name="eventId">The unique global identifier (GUID) of the event.</param>
+    /// <param name="activityId">The unique global identifier (GUID) of the new activity.</param>
     /// <param name="pointValue">The points that would be given to a student that participates in the activity.</param>
     /// <param name="name">The name of the activity.</param>
     /// <param name="description">The description of the activity.</param>
@@ -21,16 +23,19 @@ public class Activity
     /// <param name="endTime">The end time of the activity.</param>
     /// <param name="locationInVenue">The location of the activity within the event.</param>
     /// <exception cref="ArgumentException">
-    /// Thrown when activity name is empty, activity description is empty,
+    /// Thrown when activityId is empty, activity name is empty, activity description is empty,
     /// or if only one activity start or end time is specified.
     /// </exception>
     /// <exception cref="ArgumentOutOfRangeException">
     /// Thrown when event id is less than one, point value is less than 1, or end time is not later than start time.
     /// </exception>
-    public Activity(int eventId, int? pointValue,  String name, String description, 
+    public Activity(Guid eventId, Guid activityId, int? pointValue,  String name, String description, 
         DateTime? startTime, DateTime? endTime,  String? locationInVenue)
     {
-        if (eventId <= 0) throw new ArgumentOutOfRangeException(nameof(eventId));
+        if (activityId == Guid.Empty)
+        {
+            throw new ArgumentException("An activity identifier is required.", nameof(activityId));
+        }
         if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Activity name is empty", nameof(name));
         if (string.IsNullOrWhiteSpace(description)) throw new ArgumentException("Activity description is empty", nameof(description));
         if (pointValue <= 0) throw new ArgumentOutOfRangeException(nameof(pointValue));
@@ -41,6 +46,7 @@ public class Activity
         if (endTime != null && endTime <= startTime) throw new ArgumentOutOfRangeException(nameof(endTime));
         
         EventId = eventId;
+        ActivityId = activityId;
         PointValue = pointValue ?? 10;
         Name = name;
         Description = description;
