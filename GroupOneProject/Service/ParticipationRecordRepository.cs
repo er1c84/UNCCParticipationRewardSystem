@@ -1,17 +1,12 @@
-using Assignment7_2_1.Contracts;
-using Assignment7_2_1.Domain;
+using GroupOneProject.Contracts;
+using GroupOneProject.Domain;
 
-namespace Assignment7_2_1.Service;
+namespace GroupOneProject.Service;
 
 /// <summary>
 /// Stores participation records in memory and calculates totals from managed records.
 /// </summary>
-public class ParticipationRecordRepository :
-    IParticipationRecordRepository,
-    IParticipationHistory,
-    IParticipationRecordWriter,
-    IRecordEditor,
-    IGetTotalPointsForStudent
+public class ParticipationRecordRepository
 {
     private readonly List<ParticipationRecord> _records = new();
 
@@ -42,7 +37,7 @@ public class ParticipationRecordRepository :
     }
 
     /// <inheritdoc />
-    public int GetTotalPointsForStudent(Guid studentId)
+    public int GetTotalPointsForStudent(int studentId)
     {
         if (studentId == Guid.Empty)
         {
@@ -53,20 +48,13 @@ public class ParticipationRecordRepository :
 
         foreach (ParticipationRecord record in _records)
         {
-            if (record.Student.Id == studentId)
+            if (record.Student.StudentId == studentId)
             {
                 total += record.AwardedPoints;
             }
         }
 
         return total;
-    }
-
-    /// <inheritdoc />
-    public void UpdateNotes(Guid id, string? notes)
-    {
-        ParticipationRecord record = GetById(id);
-        record.UpdateNotes(notes);
     }
 
     /// <inheritdoc />
