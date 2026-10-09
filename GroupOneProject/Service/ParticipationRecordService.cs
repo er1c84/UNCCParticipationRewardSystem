@@ -6,7 +6,7 @@ namespace GroupOneProject.Service;
 /// <summary>
 /// Stores participation records in memory and calculates totals from managed records.
 /// </summary>
-public class ParticipationRecordRepository
+public class ParticipationRecordService : IParticipationRecordService
 {
     private readonly List<ParticipationRecord> _records = new();
 
@@ -39,7 +39,7 @@ public class ParticipationRecordRepository
     /// <inheritdoc />
     public int GetTotalPointsForStudent(int studentId)
     {
-        if (studentId == Guid.Empty)
+        if (studentId <= 0)
         {
             throw new ArgumentException("A student identifier is required.", nameof(studentId));
         }

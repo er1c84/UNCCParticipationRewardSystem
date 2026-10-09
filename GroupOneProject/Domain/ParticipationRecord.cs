@@ -76,7 +76,7 @@ public class ParticipationRecord
     /// Gets the points currently supplied by the activity.
     /// </summary>
     public int AwardedPoints => Activity.PointValue;
-
+    
     /// <summary>
     /// Returns a concise record description for console output.
     /// </summary>
