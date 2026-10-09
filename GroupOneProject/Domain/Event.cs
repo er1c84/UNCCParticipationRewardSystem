@@ -62,12 +62,16 @@ public class Event
     
     /// <summary> Adds an activity to the repository. </summary>
     /// <param name="activity">The activity to add to the repository.</param>
+    /// <exception cref="ArgumentNullException"> Thrown when <paramref name="activity"/> is null. </exception>
+    /// <exception cref="ArgumentException">
+    /// Thrown when an activity with the given activity's id already exists.
+    /// </exception>
     public void AddActivity(Activity activity)
     {
         _activities.AddActivity(activity);
     }
 
-    /// <summary> Returns a copied iterable list of activities. </summary>
+    /// <summary> Returns a copy list of all activity objects. </summary>
     /// <returns> An IReadOnlyList of activities. </returns>
     public IReadOnlyList<Activity> GetAllActivities() => _activities.GetAll();
     
@@ -96,18 +100,43 @@ public class Event
     {
         private readonly List<Activity> _activities = new();
         
+        /// <summary> Internal method to find if an activity with a given id exists. </summary>
+        /// <param name="activityId">The id of the wanted activity.</param>
+        /// <returns> True if the activity exists and false if it does not exist. </returns>
+        private Boolean ContainsActivity(Guid activityId)
+        {
+            foreach (Activity act in _activities)
+            {
+                if (act.ActivityId == activityId)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+        
         /// <summary> Adds an activity to the repository. </summary>
         /// <param name="activity">The activity to add to the repository.</param>
         /// <exception cref="ArgumentNullException"> Thrown when <paramref name="activity"/> is null. </exception>
+        /// <exception cref="ArgumentException">
+        /// Thrown when an activity with the given activity's id already exists.
+        /// </exception>
         public void AddActivity(Activity activity)
         {
             if (activity == null) throw new ArgumentNullException(nameof(activity));
+            
+            if (ContainsActivity(activity.ActivityId))
+            {
+                throw new ArgumentException("An activity with this ID already exists.");
+            }
+            
             _activities.Add(activity);
         }
 
-        /// <summary> Returns a copied iterable list of activities. </summary>
+        /// <summary> Returns a copy list of all activity objects. </summary>
         /// <returns> An IReadOnlyList of activities. </returns>
-        public IReadOnlyList<Activity> GetAll() => _activities.ToList();
+        public IReadOnlyList<Activity> GetAll() => _activities.AsReadOnly();
         
         /// <summary> Finds an activity with a given id. </summary>
         /// <param name="activityId">The id of the wanted activity.</param>
@@ -134,8 +163,11 @@ public class Event
         /// </exception>
         public void RemoveActivity(Guid activityId)
         {
-            Activity activity = FindActivity(activityId);
-            _activities.Remove(activity);
+            if (!ContainsActivity(activityId))
+            {
+                throw new KeyNotFoundException($"Activity {activityId} was not found.");
+            }
+            _activities.Remove(FindActivity(activityId));
         }
     }
 }
