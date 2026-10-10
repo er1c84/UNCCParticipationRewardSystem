@@ -10,8 +10,8 @@ public class Event
 
     public string EventName { get; }
 
-    private List<Guid> OrganizationIds;
-    
+    public List<Guid> OrganizationIds { get; }
+
     private readonly ActivityRepository _activities;
 
     /// <summary>
