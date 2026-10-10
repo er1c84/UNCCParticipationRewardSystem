@@ -30,7 +30,16 @@ public interface IParticipationRecordService
     /// Gets a copy of all managed participation records.
     /// </summary>
     /// <returns>A new list containing the managed records.</returns>
-    List<ParticipationRecord> GetAll();
+    IReadOnlyList<ParticipationRecord> GetAll();
+    
+    /// <summary>
+    /// Gets a copy of the managed participation records that match the given student id.
+    /// </summary>
+    /// <returns>A new list containing the records of the given student.</returns>
+    /// <exception cref="KeyNotFoundException">
+    /// Thrown when the given student id is not in a stored record.
+    /// </exception>
+    IReadOnlyList<ParticipationRecord> GetAllStudentRecords(int studentId);
 
     /// <summary>
     /// Calculates the current total represented by a student's managed records.

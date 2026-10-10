@@ -31,11 +31,31 @@ public class ParticipationRecordService : IParticipationRecordService
     }
 
     /// <inheritdoc />
-    public List<ParticipationRecord> GetAll()
+    public IReadOnlyList<ParticipationRecord> GetAll()
     {
-        return new List<ParticipationRecord>(_records);
+        return _records.AsReadOnly();
     }
 
+    /// <inheritdoc />
+    public IReadOnlyList<ParticipationRecord> GetAllStudentRecords(int studentId)
+    {
+        
+        List<ParticipationRecord> records = new List<ParticipationRecord>();
+        foreach (ParticipationRecord record in _records)
+        {
+            if (record.Student.StudentId == studentId)
+            {
+                records.Add(record);
+            }
+        }
+
+        if (records.Count == 0)
+        {
+            throw new KeyNotFoundException($"No records with student id {studentId} found.");
+        }
+        return records.AsReadOnly();
+    }
+    
     /// <inheritdoc />
     public int GetTotalPointsForStudent(int studentId)
     {
