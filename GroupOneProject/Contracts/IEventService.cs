@@ -56,7 +56,7 @@ public interface IEventService
     /// <param name="eventId">The id of the event the activity is in.</param>
     /// <param name="activityId">The id of the intended activity to delete.</param>
     /// <exception cref="KeyNotFoundException">
-    /// Thrown when no activity with the specified id exists.
+    /// Thrown when no event or activity with the specified id exists.
     /// </exception>
     public void RemoveActivity(Guid eventId, Guid activityId);
 }
