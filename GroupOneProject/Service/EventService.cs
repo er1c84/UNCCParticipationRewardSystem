@@ -102,7 +102,7 @@ public class EventService : IEventService
             throw new KeyNotFoundException("Event not found.");
         }
 
-        _events.Remove(GetEvent(eventId));
+        GetEvent(eventId).RemoveActivity(activityId);
     }
     
     /// <summary> Private method to find if an event with a given id exists. </summary>
