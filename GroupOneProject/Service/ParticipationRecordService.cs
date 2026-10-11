@@ -6,7 +6,7 @@ namespace GroupOneProject.Service;
 /// <summary>
 /// Stores participation records in memory and calculates totals from managed records.
 /// </summary>
-public class ParticipationRecordService : IParticipationRecordService
+public class ParticipationRecordService : IParticipationRecordService, IStudentDashboardService
 {
     private readonly List<ParticipationRecord> _records = new();
 
@@ -82,5 +82,31 @@ public class ParticipationRecordService : IParticipationRecordService
     {
         ParticipationRecord record = GetById(id);
         _records.Remove(record);
+    }
+
+    /// <inheritdoc />
+    public void DisplayDashboard(int studentId)
+    {
+        if (studentId <= 0)
+        {
+            throw new ArgumentException("A student identifier must be positive.", nameof(studentId));
+        }
+        
+        Console.WriteLine(" Student Dashboard:");
+        Console.WriteLine(" Total points accumulated: " + GetTotalPointsForStudent(studentId));
+        Console.WriteLine(" Activity History: ");
+
+        //Must display something regardless of present activity history
+        try
+        {
+            foreach (ParticipationRecord record in GetAllStudentRecords(studentId))
+            {
+                Console.WriteLine(record.ToString());
+            }
+        }
+        catch (KeyNotFoundException)
+        {
+            Console.WriteLine("Student has no activity history.");
+        }
     }
 }
