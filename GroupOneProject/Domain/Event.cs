@@ -57,7 +57,7 @@ public class Event
         OrganizationIds = organizationIds;
 
         _activities = new ActivityRepository();
-        _activities.AddActivity(new Activity(EventId, Guid.NewGuid(), "Attend", "Attend the event"));
+        _activities.AddActivity(new Activity(Guid.NewGuid(), "Attend", "Attend the event"));
     }
     
     /// <summary> Adds an activity to the repository. </summary>
