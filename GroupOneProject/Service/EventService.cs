@@ -5,7 +5,7 @@ using GroupOneProject.Domain;
 namespace GroupOneProject.Service;
 
 
-public class EventService : IEventService
+public class EventService : IActivityManager, IEventManager
 {
     private readonly List<Event> _events;
     
