@@ -6,7 +6,7 @@ namespace GroupOneProject.Service;
 /// <summary>
 /// Stores participation records in memory and calculates totals from managed records.
 /// </summary>
-public class ParticipationRecordService : IParticipationRecordService, IStudentDashboardService
+public class ParticipationRecordService : IParticipationService, IStudentDashboardService
 {
     private readonly List<ParticipationRecord> _records = new();
 

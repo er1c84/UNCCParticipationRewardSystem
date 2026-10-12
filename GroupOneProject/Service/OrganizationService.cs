@@ -36,7 +36,7 @@ public class OrganizationService : IOrganizationService
         return _organizations.AsReadOnly();
     }
 
-    public Organization? FindOrganization(Guid organizationId)
+    public Organization FindOrganization(Guid organizationId)
     {
         foreach (Organization org in _organizations)
         {
@@ -46,18 +46,13 @@ public class OrganizationService : IOrganizationService
             }
         }
 
-        return null;
+        throw new KeyNotFoundException(
+            "Organization was not found.");
     }
 
     public void RemoveOrganization(Guid organizationId)
     {
-        Organization? student = FindOrganization(organizationId);
-
-        if (student == null)
-        {
-            throw new KeyNotFoundException(
-                "Organization was not found.");
-        }
+        Organization student = FindOrganization(organizationId);
 
         _organizations.Remove(student);
     }

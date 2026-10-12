@@ -5,7 +5,7 @@ namespace GroupOneProject.Contracts;
 /// <summary>
 /// Displays student dashboard information
 /// </summary>
-interface IStudentDashboardService
+public interface IStudentDashboardService
 {
     /// <summary>
     /// Builds and displays the dashboard for a student.

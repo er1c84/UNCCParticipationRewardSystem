@@ -39,8 +39,9 @@ public class StudentService : IStudentService
         return _students.AsReadOnly();
     }
 
-    public Student? FindStudent(int studentId)
+    public Student FindStudent(int studentId)
     {
+        
         foreach (Student st in _students)
         {
             if (st.StudentId == studentId)
@@ -49,31 +50,20 @@ public class StudentService : IStudentService
             }
         }
 
-        return null;
+        throw new KeyNotFoundException(
+            "Student was not found.");
     }
 
     public void RemoveStudent(int studentId)
     {
-        Student? student = FindStudent(studentId);
-
-        if (student == null)
-        {
-            throw new KeyNotFoundException(
-                "Student was not found.");
-        }
+        Student student = FindStudent(studentId);
 
         _students.Remove(student);
     }
 
     public void UpdateStudentPoints(int studentId, int points)
     {
-        Student? student = FindStudent(studentId);
-
-        if (student == null)
-        {
-            throw new KeyNotFoundException(
-                "Student was not found.");
-        }
+        Student student = FindStudent(studentId);
 
         student.AddPoints(points);
     }

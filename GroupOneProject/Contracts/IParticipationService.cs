@@ -5,7 +5,7 @@ namespace GroupOneProject.Contracts;
 /// <summary>
 /// Defines in-memory CRUD operations for participation records.
 /// </summary>
-public interface IParticipationRecordService
+public interface IParticipationService
 {
     /// <summary>
     /// Adds one participation record while preserving id uniqueness.

@@ -7,14 +7,7 @@ namespace GroupOneProject.Service;
 
 public class EventService : IActivityManager, IEventManager
 {
-    private readonly List<Event> _events;
-    
-    /// <summary> Initializes a new instance of the <see cref="Event"/> class. </summary>
-    /// <param name="events">A list of events (can be empty).</param>
-    public  EventService(List<Event> events)
-    {
-        _events = events;
-    }
+    private readonly List<Event> _events= new();
     
     /// <inheritdoc />
     public void AddEvent(Event ev){
