@@ -83,7 +83,8 @@ public class ParticipationRecord
     /// <returns>The student, Activity, date, time, and awarded points.</returns>
     public override string ToString()
     {
-        return $"{Student.Name} | {Activity.Name} | {OccurredAt.Date} | {OccurredAt.Hour}:{OccurredAt.Minute} | " +
+        String time = OccurredAt.ToString("HH:mm");
+        return $"{Student.Name} | {Activity.Name} | {OccurredAt.Date} | {time} | " +
                $"{AwardedPoints} points";
     }
 }
