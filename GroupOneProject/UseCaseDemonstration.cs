@@ -18,6 +18,7 @@ public class UseCaseDemonstration
         IParticipationService participationService = participationRecordService;
         IStudentDashboardService studentDashboardService = participationRecordService;
         
+        //Evans Pattern
         RecordParticipation recordParticipation = new RecordParticipation(eventManager, participationService, studentService);
         
         UseCases useCases = new UseCases(eventManager, activityManager, participationService, studentDashboardService);
