@@ -18,6 +18,8 @@ public class UseCaseDemonstration
         IParticipationService participationService = participationRecordService;
         IStudentDashboardService studentDashboardService = participationRecordService;
         
+        RecordParticipation recordParticipation = new RecordParticipation(eventManager, participationService, studentService);
+        
         UseCases useCases = new UseCases(eventManager, activityManager, participationService, studentDashboardService);
         
         Student student1 = new Student(
@@ -141,43 +143,50 @@ public class UseCaseDemonstration
         }
         
         Console.WriteLine("=== USE CASE 3: CREATING PARTICIPATION RECORDS ===");
-
-        ParticipationRecord s1AttendsChessMeet = new ParticipationRecord(
-            Guid.NewGuid(),
-            student1,
-            attendChessMeet,
-            new DateTime(2026, 5, 15, 9, 0, 0));
-        ParticipationRecord s1WinsAGame = new ParticipationRecord(
-            Guid.NewGuid(),
-            student1,
-            gameWin,
-            new DateTime(2026, 5, 15, 9, 30, 0));
-        ParticipationRecord s1WinsAnotherGame = new ParticipationRecord(
-            Guid.NewGuid(),
-            student1,
-            gameWin,
-            new DateTime(2026, 5, 15, 10, 45, 0));
         
-        ParticipationRecord s2AttendsHackathon = new ParticipationRecord(
-            Guid.NewGuid(),
-            student2,
-            attendHackathon,
-            new DateTime(2026, 7, 8, 10, 0, 0));
-        ParticipationRecord s2GetsThird = new ParticipationRecord(
-            Guid.NewGuid(),
-            student2,
-            thirdPlace,
-            new DateTime(2026, 7, 9, 1, 0, 0));
         
-        useCases.CreateParticipationRecord(s1AttendsChessMeet);
-        useCases.CreateParticipationRecord(s1WinsAGame);
-        useCases.CreateParticipationRecord(s1WinsAnotherGame);
-        useCases.CreateParticipationRecord(s2AttendsHackathon);
-        useCases.CreateParticipationRecord(s2GetsThird);
+        recordParticipation.HandleRecordTransaction(chessMeet.EventId,  attendChessMeet.ActivityId, student1.StudentId);
+        recordParticipation.HandleRecordTransaction(chessMeet.EventId,  gameWin.ActivityId, student1.StudentId);
+        recordParticipation.HandleRecordTransaction(chessMeet.EventId,  gameWin.ActivityId, student1.StudentId);
+        recordParticipation.HandleRecordTransaction(hackathon.EventId,  attendHackathon.ActivityId, student2.StudentId);
+        recordParticipation.HandleRecordTransaction(hackathon.EventId,  thirdPlace.ActivityId, student2.StudentId);
+        
+        // ParticipationRecord s1AttendsChessMeet = new ParticipationRecord(
+        //     Guid.NewGuid(),
+        //     student1,
+        //     attendChessMeet,
+        //     new DateTime(2026, 5, 15, 9, 0, 0));
+        // ParticipationRecord s1WinsAGame = new ParticipationRecord(
+        //     Guid.NewGuid(),
+        //     student1,
+        //     gameWin,
+        //     new DateTime(2026, 5, 15, 9, 30, 0));
+        // ParticipationRecord s1WinsAnotherGame = new ParticipationRecord(
+        //     Guid.NewGuid(),
+        //     student1,
+        //     gameWin,
+        //     new DateTime(2026, 5, 15, 10, 45, 0));
+        //
+        // ParticipationRecord s2AttendsHackathon = new ParticipationRecord(
+        //     Guid.NewGuid(),
+        //     student2,
+        //     attendHackathon,
+        //     new DateTime(2026, 7, 8, 10, 0, 0));
+        // ParticipationRecord s2GetsThird = new ParticipationRecord(
+        //     Guid.NewGuid(),
+        //     student2,
+        //     thirdPlace,
+        //     new DateTime(2026, 7, 9, 1, 0, 0));
+        
+        // useCases.CreateParticipationRecord(s1AttendsChessMeet);
+        // useCases.CreateParticipationRecord(s1WinsAGame);
+        // useCases.CreateParticipationRecord(s1WinsAnotherGame);
+        // useCases.CreateParticipationRecord(s2AttendsHackathon);
+        // useCases.CreateParticipationRecord(s2GetsThird);
         
         Console.WriteLine("=== USE CASE 4: DISPLAYING STUDENT DASHBOARD ===\n");
-        useCases.DisplayStudentDashboard(student1.StudentId);
+        studentDashboardService.DisplayDashboard(student1.StudentId);
         Console.WriteLine();
-        useCases.DisplayStudentDashboard(student2.StudentId);
+        studentDashboardService.DisplayDashboard(student2.StudentId);
     }
 }

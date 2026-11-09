@@ -5,7 +5,7 @@ namespace GroupOneProject.Contracts;
 /// <summary>
 /// Facilitates CRUD operations on a collection of Student objects
 /// </summary>
-interface IStudentService
+public interface IStudentService
 {
     /// <summary>
     /// Adds a Student object to the list of students
