@@ -4,7 +4,7 @@ using GroupOneProject.Domain;
 namespace GroupOneProject.Service;
 
 /// <summary>
-/// Implements IStudent Service which facilitates CRUD operations on a collection of Student objects
+/// Provides CRUD operations for an in-memory collection of students.
 /// </summary>
 public class StudentService : IStudentService
 {
@@ -30,6 +30,17 @@ public class StudentService : IStudentService
                     "A student with this ID already exists.");
             }
         }
+        bool emailAlreadyExists = _students.Any(existing =>
+            string.Equals(
+                existing.Email.Trim(),
+                student.Email.Trim(),
+                StringComparison.OrdinalIgnoreCase));
+
+        if (emailAlreadyExists)
+        {
+            throw new ArgumentException(
+                "A student with this email already exists.");
+        }
 
         _students.Add(student);
     }
@@ -41,7 +52,6 @@ public class StudentService : IStudentService
 
     public Student FindStudent(int studentId)
     {
-        
         foreach (Student st in _students)
         {
             if (st.StudentId == studentId)
