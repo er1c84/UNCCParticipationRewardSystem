@@ -94,23 +94,26 @@ public class UseCaseDemonstration
 
         Activity attendChessMeet = chessMeet.GetAllActivities()[0];
 
-        Activity gameWin = new Activity(
-            Guid.NewGuid(),
-            "Game Win",
-            "Win a chess game",
-            60);
+        Activity gameWin = new ActivityBuilder(
+                Guid.NewGuid(),
+                "Game Win",
+                "Win a chess game")
+            .SetPointValue(60)
+            .Build();
 
-        Activity reviewGame = new Activity(
-            Guid.NewGuid(),
-            "Review Game",
-            "Review a chess game",
-            30);
+        Activity reviewGame = new ActivityBuilder(
+                Guid.NewGuid(), 
+                "Review Game", 
+                "Review a chess game")
+            .SetPointValue(30)
+            .Build();
 
-        Activity gameLoss = new Activity(
-            Guid.NewGuid(),
-            "Game Loss",
-            "Lose a chess game",
-            10);
+        Activity gameLoss = new ActivityBuilder(
+                Guid.NewGuid(), 
+                "Game Loss", 
+                "Lose a chess game")
+            .SetPointValue(10)
+            .Build();
 
         useCases.AddActivity(chessMeet.EventId, gameWin);
         useCases.AddActivity(chessMeet.EventId, reviewGame);
@@ -118,23 +121,26 @@ public class UseCaseDemonstration
 
         Activity attendHackathon = hackathon.GetAllActivities()[0];
 
-        Activity firstPlace = new Activity(
-            Guid.NewGuid(),
-            "First Place",
-            "Place first in the hackathon",
-            200);
+        Activity firstPlace = new ActivityBuilder(
+                Guid.NewGuid(), 
+                "First Place", 
+                "Place first in the hackathon")
+            .SetPointValue(200)
+            .Build();
 
-        Activity secondPlace = new Activity(
-            Guid.NewGuid(),
-            "Second Place",
-            "Place second in the hackathon",
-            120);
+        Activity secondPlace = new ActivityBuilder(
+                Guid.NewGuid(),
+                "Second Place",
+                "Place second in the hackathon")
+            .SetPointValue(120)
+            .Build();
 
-        Activity thirdPlace = new Activity(
-            Guid.NewGuid(),
-            "Third Place",
-            "Place third in the hackathon",
-            80);
+        Activity thirdPlace = new ActivityBuilder(
+                Guid.NewGuid(),
+                "Third Place",
+                "Place third in the hackathon")
+            .SetPointValue(80)
+            .Build();
 
         useCases.AddActivity(hackathon.EventId, firstPlace);
         useCases.AddActivity(hackathon.EventId, secondPlace);
