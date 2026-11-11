@@ -13,8 +13,13 @@ The Campus Achievement System will help students track participation throughout 
 
 ## Dependencies: run each command
 dotnet add package MailKit --version 5.0.0
+
 dotnet add package Microsoft.Extensions.Configuration
+
 dotnet add package Microsoft.Extensions.Configuration.Json
+
 dotnet restore 
+
 dotnet build
+
 dotnet run
