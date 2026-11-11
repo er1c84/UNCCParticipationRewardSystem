@@ -2,6 +2,7 @@
 using GroupOneProject.Domain;
 using GroupOneProject.Service;
 using GroupOneProject.Service.Registration;
+using Microsoft.Extensions.Configuration;
 
 namespace GroupOneProject;
 
@@ -196,6 +197,33 @@ public class UseCaseDemonstration
         useCases.DisplayStudentDashboard(student2.StudentId);
 
         RunRegistrationDemo(studentService);
+
+        Console.WriteLine("=== USE CASE 6: STUDENT CLAIMING REWARD ===\n");
+        IConfiguration configuration = new ConfigurationBuilder()
+            .SetBasePath(AppContext.BaseDirectory)
+            .AddJsonFile("appsettings.json", optional: false)
+            .Build();
+        IRewardService rewardService = new RewardService();
+        EmailService emailService = new EmailService(configuration);
+        RewardFulfiller rewardFulfiller = new RewardFulfiller(emailService);
+        RewardClaimCoordinator rewardClaimCoordinator =
+            new RewardClaimCoordinator(rewardService, studentService, rewardFulfiller);
+
+        //Change this students email to your email to verify the email has been received
+        Student testStudent = new Student(80010101, "Test Student", "redacted-6ab4b8b1ef@example.com");
+        Reward testReward = new Reward(Guid.NewGuid(), "T-Shirt", 50, 20);
+        studentService.AddStudent(testStudent);
+        studentService.UpdateStudentPoints(testStudent.StudentId, 100);
+        rewardService.AddReward(testReward);
+
+        if (rewardClaimCoordinator.ClaimReward(testReward.RewardID, testStudent.StudentId))
+        {
+            Console.WriteLine("Reward successfully claimed! Check the students email.");
+        }
+        else
+        {
+            Console.WriteLine("Reward not claimed.");
+        }
     }
 
     // Pattern reference and implementation assistance: see RegistrationHandler.cs.

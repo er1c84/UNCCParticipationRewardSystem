@@ -65,4 +65,20 @@ public class Student
 
         Points += points;
     }
+    
+    /// <summary>
+    /// Decreases points from the student's total.
+    /// </summary>
+    /// <param name="points">The number of points to subtract.</param>
+    public void DecreasePoints(int points)
+    {
+        if (points < 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(points),
+                "Points must be greater than zero.");
+        }
+
+        Points -= points;
+    }
 }

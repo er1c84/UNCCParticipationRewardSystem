@@ -75,6 +75,9 @@ public class StudentService : IStudentService
     {
         Student student = FindStudent(studentId);
 
-        student.AddPoints(points);
+        if (points >= 0)
+            student.AddPoints(points);
+        else 
+            student.DecreasePoints(-points);
     }
 }

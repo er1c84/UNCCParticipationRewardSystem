@@ -9,9 +9,8 @@ public class Reward
     public string RewardName { get; }
     public int Cost { get; }
     public int Quantity { get; set; }
-    public string EmailBody { get; }
 
-    public Reward(Guid rewardId, string rewardName, int cost, int quantity, string emailBody)
+    public Reward(Guid rewardId, string rewardName, int cost, int quantity)
     {
         if (rewardId == Guid.Empty)
         {
@@ -20,10 +19,6 @@ public class Reward
         if (string.IsNullOrWhiteSpace(rewardName))
         {
             throw new ArgumentNullException(nameof(rewardName));
-        }
-        if (string.IsNullOrWhiteSpace(emailBody))
-        {
-            throw new ArgumentNullException(nameof(emailBody));
         }
         if (cost <= 0)
         {
@@ -38,7 +33,6 @@ public class Reward
         RewardName = rewardName;
         Cost = cost;
         Quantity = quantity;
-        EmailBody = emailBody;
     }
 
     public void updateQuantity(int amount)

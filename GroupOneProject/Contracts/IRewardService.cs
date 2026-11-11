@@ -5,7 +5,7 @@ namespace GroupOneProject.Contracts;
 /// <summary>
 /// Facilitates CRUD operations on a collection of Reward objects
 /// </summary>
-interface IRewardService
+public interface IRewardService
 {
     /// <summary>
     /// Adds a Reward object to the list of rewards
