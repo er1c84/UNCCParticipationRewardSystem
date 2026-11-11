@@ -23,9 +23,9 @@ public interface IActivityBuilder
     /// <summary>
     /// Sets the location of the activity
     /// </summary>
-    /// <param name="locationInVenue">The activity's location in the venue</param>
+    /// <param name="location">The activity's location in the venue</param>
     /// <exception cref="ArgumentException"> Thrown when given location is empty. </exception>
-    public IActivityBuilder SetLocationInVenue(String locationInVenue);
+    public IActivityBuilder SetLocationInVenue(String location);
     /// <summary>
     /// Finishes construction of the activity
     /// </summary>
