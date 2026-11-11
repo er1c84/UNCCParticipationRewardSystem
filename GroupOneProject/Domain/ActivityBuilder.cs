@@ -50,10 +50,10 @@ public class ActivityBuilder : IActivityBuilder
         return this;
     }
 
-    public IActivityBuilder SetLocationInVenue(String locationInVenue)
+    public IActivityBuilder SetLocationInVenue(String location)
     {
-        if (string.IsNullOrWhiteSpace(locationInVenue)) throw new ArgumentException("Location given is empty", nameof(locationInVenue));
-        _locationInVenue = locationInVenue;
+        if (string.IsNullOrWhiteSpace(location)) throw new ArgumentException("Location given is empty", nameof(location));
+        _locationInVenue = location;
         return this;
     }
         
