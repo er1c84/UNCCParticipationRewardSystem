@@ -12,7 +12,24 @@ public class OrgMemberService : IOrgMemberService
 
     public OrgMemberService()
     {
-        _organizationMembers = new List<OrgMember>();
+        _organizationMembers = new List<OrgMember>
+        {
+            new OrgMember(
+                Guid.Parse("11111111-1111-1111-1111-111111111111"),
+                Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                "Alex Johnson",
+                "volunteers-admin@example.com",
+                "password"
+            ),
+
+            new OrgMember(
+                Guid.Parse("22222222-2222-2222-2222-222222222222"),
+                Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                "Sarah Williams",
+                "career-member@example.com",
+                "password"
+            )
+        };
     }
 
     public void AddOrgMember(OrgMember orgMember)
