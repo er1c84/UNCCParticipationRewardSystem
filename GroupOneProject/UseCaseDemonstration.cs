@@ -1,4 +1,5 @@
-﻿using GroupOneProject.Contracts;
+﻿
+using GroupOneProject.Contracts;
 using GroupOneProject.Domain;
 using GroupOneProject.Service;
 using GroupOneProject.Service.Registration;
@@ -103,15 +104,15 @@ public class UseCaseDemonstration
             .Build();
 
         Activity reviewGame = new ActivityBuilder(
-                Guid.NewGuid(), 
-                "Review Game", 
+                Guid.NewGuid(),
+                "Review Game",
                 "Review a chess game")
             .SetPointValue(30)
             .Build();
 
         Activity gameLoss = new ActivityBuilder(
-                Guid.NewGuid(), 
-                "Game Loss", 
+                Guid.NewGuid(),
+                "Game Loss",
                 "Lose a chess game")
             .SetPointValue(10)
             .Build();
@@ -123,8 +124,8 @@ public class UseCaseDemonstration
         Activity attendHackathon = hackathon.GetAllActivities()[0];
 
         Activity firstPlace = new ActivityBuilder(
-                Guid.NewGuid(), 
-                "First Place", 
+                Guid.NewGuid(),
+                "First Place",
                 "Place first in the hackathon")
             .SetPointValue(200)
             .Build();
@@ -158,6 +159,31 @@ public class UseCaseDemonstration
 
             Console.WriteLine();
         }
+
+        // STUDENT EVENT SIGNUP DEMONSTRATION
+        Console.WriteLine("=== STUDENT EVENT SIGNUP DEMO ===");
+
+        // Register students for events
+        bool signup1 = chessMeet.SignUp(student1.StudentId);
+        bool signup2 = chessMeet.SignUp(student2.StudentId);
+        bool signup3 = hackathon.SignUp(student1.StudentId);
+
+        // Attempt to register the same student twice
+        bool duplicateSignup = chessMeet.SignUp(student1.StudentId);
+
+        Console.WriteLine($"Eric signs up for Chess Meet: {signup1}");
+        Console.WriteLine($"Ryan signs up for Chess Meet: {signup2}");
+        Console.WriteLine($"Eric signs up for Hackathon: {signup3}");
+        Console.WriteLine($"Duplicate signup rejected: {!duplicateSignup}");
+
+        // Display registered student IDs
+        Console.WriteLine("Chess Meet student IDs: " +
+            string.Join(", ", chessMeet.GetSignedUpStudentIds()));
+
+        Console.WriteLine("Hackathon student IDs: " +
+            string.Join(", ", hackathon.GetSignedUpStudentIds()));
+
+        Console.WriteLine();
 
         Console.WriteLine("=== USE CASE 3: CREATING PARTICIPATION RECORDS ===");
 

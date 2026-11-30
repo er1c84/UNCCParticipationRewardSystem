@@ -1,10 +1,13 @@
-﻿namespace GroupOneProject.Domain;
+﻿
+using GroupOneProject.Contracts;
+
+namespace GroupOneProject.Domain;
 
 /// <summary>
 /// Represents an event that can create activities and be associated
 /// with one or more campus organizations.
 /// </summary>
-public class Event
+public class Event : IEventSignup
 {
     public Guid EventId { get; }
 
@@ -13,6 +16,9 @@ public class Event
     public List<Guid> OrganizationIds { get; }
 
     private readonly ActivityRepository _activities;
+
+    // Stores the IDs of students signed up for this event.
+    private readonly HashSet<int> _signedUpStudentIds = new();
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Event"/> class.
@@ -59,7 +65,36 @@ public class Event
         _activities = new ActivityRepository();
         _activities.AddActivity(new Activity(Guid.NewGuid(), "Attend", "Attend the event"));
     }
-    
+
+    /// <summary>
+    /// Signs a student up for this event.
+    /// </summary>
+    /// <param name="studentId">The ID of the student signing up.</param>
+    /// <returns>
+    /// True if the student was successfully registered.
+    /// False if the student was already registered.
+    /// </returns>
+    public bool SignUp(int studentId)
+    {
+        if (studentId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(studentId),
+                "Student ID must be a positive number.");
+        }
+
+        return _signedUpStudentIds.Add(studentId);
+    }
+
+    /// <summary>
+    /// Returns a copy of the IDs of all students signed up for this event.
+    /// </summary>
+    /// <returns>A collection of registered student IDs.</returns>
+    public IReadOnlyCollection<int> GetSignedUpStudentIds()
+    {
+        return _signedUpStudentIds.ToArray();
+    }
+
     /// <summary> Adds an activity to the repository. </summary>
     /// <param name="activity">The activity to add to the repository.</param>
     /// <exception cref="ArgumentNullException"> Thrown when <paramref name="activity"/> is null. </exception>
@@ -74,7 +109,7 @@ public class Event
     /// <summary> Returns a copy list of all activity objects. </summary>
     /// <returns> An IReadOnlyList of activities. </returns>
     public IReadOnlyList<Activity> GetAllActivities() => _activities.GetAll();
-    
+
     /// <summary> Finds an activity with a given id. </summary>
     /// <param name="activityId">The id of the wanted activity.</param>
     /// <exception cref="KeyNotFoundException">
@@ -84,7 +119,7 @@ public class Event
     {
         return _activities.FindActivity(activityId);
     }
-    
+
     /// <summary> Deletes an activity with a given id. </summary>
     /// <param name="activityId">The id of the intended activity to delete.</param>
     /// <exception cref="KeyNotFoundException">
@@ -95,11 +130,11 @@ public class Event
         _activities.RemoveActivity(activityId);
     }
 
-    
+
     private class ActivityRepository
     {
         private readonly List<Activity> _activities = new();
-        
+
         /// <summary> Internal method to find if an activity with a given id exists. </summary>
         /// <param name="activityId">The id of the wanted activity.</param>
         /// <returns> True if the activity exists and false if it does not exist. </returns>
@@ -115,7 +150,7 @@ public class Event
 
             return false;
         }
-        
+
         /// <summary> Adds an activity to the repository. </summary>
         /// <param name="activity">The activity to add to the repository.</param>
         /// <exception cref="ArgumentNullException"> Thrown when <paramref name="activity"/> is null. </exception>
@@ -125,19 +160,19 @@ public class Event
         public void AddActivity(Activity activity)
         {
             if (activity == null) throw new ArgumentNullException(nameof(activity));
-            
+
             if (ContainsActivity(activity.ActivityId))
             {
                 throw new ArgumentException("An activity with this ID already exists.");
             }
-            
+
             _activities.Add(activity);
         }
 
         /// <summary> Returns a copy list of all activity objects. </summary>
         /// <returns> An IReadOnlyList of activities. </returns>
         public IReadOnlyList<Activity> GetAll() => _activities.AsReadOnly();
-        
+
         /// <summary> Finds an activity with a given id. </summary>
         /// <param name="activityId">The id of the wanted activity.</param>
         /// <exception cref="KeyNotFoundException">
