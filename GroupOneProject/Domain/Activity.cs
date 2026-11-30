@@ -12,6 +12,8 @@ public class Activity
     public DateTime? EndTime { get; }
     public String? LocationInVenue { get; }
     
+    public IReadOnlyList<IParticipationRule>  Rules { get; }
+    
     /// <summary>
     /// Creates a new Activity.
     /// </summary>
@@ -32,7 +34,7 @@ public class Activity
     /// Thrown when event id is less than one, point value is less than 1, or end time is not later than start time.
     /// </exception>
     public Activity(Guid activityId,  String name, String description,  int pointValue = 10,
-        DateTime? startTime = null, DateTime? endTime = null,  String? locationInVenue = null)
+        DateTime? startTime = null, DateTime? endTime = null,  String? locationInVenue = null, IReadOnlyList<IParticipationRule>? rules = null)
     {
         if (activityId == Guid.Empty)
         {
@@ -54,6 +56,7 @@ public class Activity
         StartTime = startTime;
         EndTime = endTime;
         LocationInVenue = locationInVenue;
+        Rules = (rules ?? Array.Empty<IParticipationRule>()).ToList().AsReadOnly();
     }
     
 }
