@@ -187,35 +187,41 @@ public class UseCaseDemonstration
 
         Console.WriteLine("=== USE CASE 3: CREATING PARTICIPATION RECORDS ===");
 
+        // NEW: Each participation record now includes its EventId.
         ParticipationRecord s1AttendsChessMeet = new ParticipationRecord(
             Guid.NewGuid(),
             student1,
             attendChessMeet,
-            new DateTime(2026, 5, 15, 9, 0, 0));
+            new DateTime(2026, 5, 15, 9, 0, 0),
+            chessMeet.EventId);
 
         ParticipationRecord s1WinsAGame = new ParticipationRecord(
             Guid.NewGuid(),
             student1,
             gameWin,
-            new DateTime(2026, 5, 15, 9, 30, 0));
+            new DateTime(2026, 5, 15, 9, 30, 0),
+            chessMeet.EventId);
 
         ParticipationRecord s1WinsAnotherGame = new ParticipationRecord(
             Guid.NewGuid(),
             student1,
             gameWin,
-            new DateTime(2026, 5, 15, 10, 45, 0));
+            new DateTime(2026, 5, 15, 10, 45, 0),
+            chessMeet.EventId);
 
         ParticipationRecord s2AttendsHackathon = new ParticipationRecord(
             Guid.NewGuid(),
             student2,
             attendHackathon,
-            new DateTime(2026, 7, 8, 10, 0, 0));
+            new DateTime(2026, 7, 8, 10, 0, 0),
+            hackathon.EventId);
 
         ParticipationRecord s2GetsThird = new ParticipationRecord(
             Guid.NewGuid(),
             student2,
             thirdPlace,
-            new DateTime(2026, 7, 9, 1, 0, 0));
+            new DateTime(2026, 7, 9, 1, 0, 0),
+            hackathon.EventId);
 
         useCases.CreateParticipationRecord(s1AttendsChessMeet);
         useCases.CreateParticipationRecord(s1WinsAGame);
@@ -231,19 +237,23 @@ public class UseCaseDemonstration
         RunRegistrationDemo(studentService);
 
         Console.WriteLine("=== USE CASE 6: STUDENT CLAIMING REWARD ===\n");
+
         IConfiguration configuration = new ConfigurationBuilder()
             .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: false)
             .Build();
+
         IRewardService rewardService = new RewardService();
         EmailService emailService = new EmailService(configuration);
         RewardFulfiller rewardFulfiller = new RewardFulfiller(emailService);
+
         RewardClaimCoordinator rewardClaimCoordinator =
             new RewardClaimCoordinator(rewardService, studentService, rewardFulfiller);
 
         //Change this students email to your email to verify the email has been received
         Student testStudent = new Student(80010101, "Test Student", "redacted-6ab4b8b1ef@example.com");
         Reward testReward = new Reward(Guid.NewGuid(), "T-Shirt", 50, 20);
+
         studentService.AddStudent(testStudent);
         studentService.UpdateStudentPoints(testStudent.StudentId, 100);
         rewardService.AddReward(testReward);
