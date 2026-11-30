@@ -1,3 +1,4 @@
+
 using GroupOneProject.Contracts;
 using GroupOneProject.Domain;
 
@@ -39,8 +40,8 @@ public class ParticipationRecordService : IParticipationService, IStudentDashboa
     /// <inheritdoc />
     public IReadOnlyList<ParticipationRecord> GetAllStudentRecords(int studentId)
     {
-        
         List<ParticipationRecord> records = new List<ParticipationRecord>();
+
         foreach (ParticipationRecord record in _records)
         {
             if (record.Student.StudentId == studentId)
@@ -53,9 +54,10 @@ public class ParticipationRecordService : IParticipationService, IStudentDashboa
         {
             throw new KeyNotFoundException($"No records with student id {studentId} found.");
         }
+
         return records.AsReadOnly();
     }
-    
+
     /// <inheritdoc />
     public int GetTotalPointsForStudent(int studentId)
     {
@@ -84,16 +86,89 @@ public class ParticipationRecordService : IParticipationService, IStudentDashboa
         _records.Remove(record);
     }
 
+    // NEW: Counts the total number of completed activities for a student.
+    /// <summary>
+    /// Returns the total number of activity participation records for a student.
+    /// </summary>
+    /// <param name="studentId">The ID of the student.</param>
+    /// <returns>The total number of completed activities.</returns>
+    public int GetTotalActivitiesCompletedForStudent(int studentId)
+    {
+        if (studentId <= 0)
+        {
+            throw new ArgumentException(
+                "A student identifier must be positive.",
+                nameof(studentId));
+        }
+
+        int total = 0;
+
+        foreach (ParticipationRecord record in _records)
+        {
+            if (record.Student.StudentId == studentId)
+            {
+                total++;
+            }
+        }
+
+        return total;
+    }
+
+    // NEW: Counts the number of unique events a student participated in.
+    /// <summary>
+    /// Returns the total number of distinct events a student participated in.
+    /// </summary>
+    /// <param name="studentId">The ID of the student.</param>
+    /// <returns>The total number of events participated in.</returns>
+    public int GetTotalEventsParticipatedForStudent(int studentId)
+    {
+        if (studentId <= 0)
+        {
+            throw new ArgumentException(
+                "A student identifier must be positive.",
+                nameof(studentId));
+        }
+
+        HashSet<Guid> eventIds = new();
+
+        foreach (ParticipationRecord record in _records)
+        {
+            if (record.Student.StudentId == studentId &&
+                record.EventId.HasValue)
+            {
+                eventIds.Add(record.EventId.Value);
+            }
+        }
+
+        return eventIds.Count;
+    }
+
     /// <inheritdoc />
     public void DisplayDashboard(int studentId)
     {
         if (studentId <= 0)
         {
-            throw new ArgumentException("A student identifier must be positive.", nameof(studentId));
+            throw new ArgumentException(
+                "A student identifier must be positive.",
+                nameof(studentId));
         }
-        
+
         Console.WriteLine(" Student Dashboard:");
-        Console.WriteLine(" Total points accumulated: " + GetTotalPointsForStudent(studentId));
+
+        Console.WriteLine(
+            " Total points accumulated: " +
+            GetTotalPointsForStudent(studentId));
+
+        // NEW: Display the total number of completed activities.
+        Console.WriteLine(
+            " Total activities completed: " +
+            GetTotalActivitiesCompletedForStudent(studentId));
+
+        // NEW: Display the total number of events participated in.
+        Console.WriteLine(
+            " Total events participated in: " +
+            GetTotalEventsParticipatedForStudent(studentId));
+
         Console.WriteLine(" Activity History: ");
 
         //Must display something regardless of present activity history

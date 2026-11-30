@@ -1,4 +1,5 @@
-﻿namespace GroupOneProject.Domain;
+﻿
+namespace GroupOneProject.Domain;
 
 /// <summary>
 /// Records one student's participation in one activity at a particular time.
@@ -16,6 +17,7 @@ public class ParticipationRecord
     /// <param name="student">The student who participated.</param>
     /// <param name="activity">The activity the student took part in.</param>
     /// <param name="occurredAt">The date and time at which participation occurred.</param>
+    /// <param name="eventId">The ID of the event associated with the activity, when available.</param>
     /// <exception cref="ArgumentException">
     /// Thrown when the identifier is empty.
     /// </exception>
@@ -29,7 +31,8 @@ public class ParticipationRecord
         Guid id,
         Student student,
         Activity activity,
-        DateTime occurredAt)
+        DateTime occurredAt,
+        Guid? eventId = null)
     {
         if (id == Guid.Empty)
         {
@@ -45,11 +48,22 @@ public class ParticipationRecord
                 nameof(occurredAt),
                 "Participation cannot be recorded in the future.");
         }
-        
+
+        // NEW: Validate the event ID when one is provided.
+        if (eventId == Guid.Empty)
+        {
+            throw new ArgumentException(
+                "An event identifier cannot be empty.",
+                nameof(eventId));
+        }
+
         Id = id;
         Student = student;
         Activity = activity;
         OccurredAt = occurredAt;
+
+        // NEW: Store the associated event ID.
+        EventId = eventId;
     }
 
     /// <summary>
@@ -76,7 +90,12 @@ public class ParticipationRecord
     /// Gets the points currently supplied by the activity.
     /// </summary>
     public int AwardedPoints => Activity.PointValue;
-    
+
+    /// <summary>
+    /// Gets the event associated with this participation record.
+    /// </summary>
+    public Guid? EventId { get; }
+
     /// <summary>
     /// Returns a concise record description for console output.
     /// </summary>

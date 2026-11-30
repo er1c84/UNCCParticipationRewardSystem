@@ -1,4 +1,5 @@
-﻿using GroupOneProject.Contracts;
+﻿
+using GroupOneProject.Contracts;
 using GroupOneProject.Domain;
 using GroupOneProject.Service;
 using GroupOneProject.Service.ParticipationRules;
