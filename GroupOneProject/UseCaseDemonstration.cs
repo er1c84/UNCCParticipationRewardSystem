@@ -161,7 +161,7 @@ public class UseCaseDemonstration
         }
 
         // STUDENT EVENT SIGNUP DEMONSTRATION
-        Console.WriteLine("=== STUDENT EVENT SIGNUP DEMO ===");
+        Console.WriteLine("=== STUDENT EVENT SIGNUP ===");
 
         // Register students for events
         bool signup1 = chessMeet.SignUp(student1.StudentId);
