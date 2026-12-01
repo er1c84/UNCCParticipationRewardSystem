@@ -24,6 +24,7 @@ public class OrgMember
     /// <param name="name">The organization member's name.</param>
     /// <param name="email">The organization member's email address.</param>
     /// <param name="password">The organization member's password.</param>
+    /// <param name="isOrganizationAdmin">Defines if the org member is an admin.</param>
     /// <exception cref="ArgumentException">
     /// Thrown when the organization member id or organization id are empty.
     /// </exception>
