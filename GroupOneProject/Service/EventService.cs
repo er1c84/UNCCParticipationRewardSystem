@@ -1,4 +1,5 @@
-﻿using GroupOneProject.Contracts;
+﻿
+using GroupOneProject.Contracts;
 using GroupOneProject.Domain;
 
 
@@ -53,6 +54,22 @@ public class EventService : IActivityManager, IEventManager
         }
 
         _events.Remove(GetEvent(eventId));
+    }
+
+    // NEW: Register a student for an event through the service.
+    /// <inheritdoc />
+    public bool SignUpStudent(Guid eventId, int studentId)
+    {
+        Event ev = GetEvent(eventId);
+        return ev.SignUp(studentId);
+    }
+
+    // NEW: Retrieve students registered for an event.
+    /// <inheritdoc />
+    public IReadOnlyCollection<int> GetSignedUpStudentIds(Guid eventId)
+    {
+        Event ev = GetEvent(eventId);
+        return ev.GetSignedUpStudentIds();
     }
     
     /// <inheritdoc />

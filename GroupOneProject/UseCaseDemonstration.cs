@@ -163,25 +163,33 @@ public class UseCaseDemonstration
         // STUDENT EVENT SIGNUP DEMONSTRATION
         Console.WriteLine("=== STUDENT EVENT SIGNUP ===");
 
-        // Register students for events
-        bool signup1 = chessMeet.SignUp(student1.StudentId);
-        bool signup2 = chessMeet.SignUp(student2.StudentId);
-        bool signup3 = hackathon.SignUp(student1.StudentId);
+        // Register students through the event service interface
+        bool signup1 = useCases.SignUpStudent(
+            chessMeet.EventId, student1.StudentId);
+
+        bool signup2 = useCases.SignUpStudent(
+            chessMeet.EventId, student2.StudentId);
+
+        bool signup3 = useCases.SignUpStudent(
+            hackathon.EventId, student1.StudentId);
 
         // Attempt to register the same student twice
-        bool duplicateSignup = chessMeet.SignUp(student1.StudentId);
+        bool duplicateSignup = useCases.SignUpStudent(
+            chessMeet.EventId, student1.StudentId);
 
         Console.WriteLine($"Eric signs up for Chess Meet: {signup1}");
         Console.WriteLine($"Ryan signs up for Chess Meet: {signup2}");
         Console.WriteLine($"Eric signs up for Hackathon: {signup3}");
         Console.WriteLine($"Duplicate signup rejected: {!duplicateSignup}");
 
-        // Display registered student IDs
+        // Display registered student IDs through the event service interface
         Console.WriteLine("Chess Meet student IDs: " +
-            string.Join(", ", chessMeet.GetSignedUpStudentIds()));
+            string.Join(", ",
+                useCases.GetSignedUpStudentIds(chessMeet.EventId)));
 
         Console.WriteLine("Hackathon student IDs: " +
-            string.Join(", ", hackathon.GetSignedUpStudentIds()));
+            string.Join(", ",
+                useCases.GetSignedUpStudentIds(hackathon.EventId)));
 
         Console.WriteLine();
 

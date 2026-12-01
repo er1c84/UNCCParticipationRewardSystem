@@ -1,4 +1,5 @@
-﻿using GroupOneProject.Contracts;
+﻿
+using GroupOneProject.Contracts;
 using GroupOneProject.Domain;
 
 
@@ -39,6 +40,31 @@ public class UseCases
     public void CreateEvent(Event newEvent)
     {
         _eventManager.AddEvent(newEvent);
+    }
+
+    // NEW: Student Event Signup through the event manager interface.
+    /// <summary>
+    /// Registers a student for an event through IEventManager.
+    /// </summary>
+    /// <param name="eventId">The ID of the event.</param>
+    /// <param name="studentId">The ID of the student signing up.</param>
+    /// <returns>
+    /// True if registration succeeds, false if the student is already registered.
+    /// </returns>
+    public bool SignUpStudent(Guid eventId, int studentId)
+    {
+        return _eventManager.SignUpStudent(eventId, studentId);
+    }
+
+    // NEW: Retrieves registered students through the event manager interface.
+    /// <summary>
+    /// Returns the IDs of students signed up for an event.
+    /// </summary>
+    /// <param name="eventId">The ID of the event.</param>
+    /// <returns>A collection of registered student IDs.</returns>
+    public IReadOnlyCollection<int> GetSignedUpStudentIds(Guid eventId)
+    {
+        return _eventManager.GetSignedUpStudentIds(eventId);
     }
     
     /// <summary>

@@ -29,4 +29,21 @@ public interface IEventManager
     /// Thrown when no event with the specified id exists.
     /// </exception>
     public void RemoveEvent(Guid eventId);
+
+    /// <summary>
+    /// Signs a student up for an existing event.
+    /// </summary>
+    /// <param name="eventId">The ID of the event.</param>
+    /// <param name="studentId">The ID of the student signing up.</param>
+    /// <returns>
+    /// True if signup succeeds, false if the student is already registered.
+    /// </returns>
+    public bool SignUpStudent(Guid eventId, int studentId);
+
+    /// <summary>
+    /// Gets the IDs of students registered for an event.
+    /// </summary>
+    /// <param name="eventId">The ID of the event.</param>
+    /// <returns>A collection of registered student IDs.</returns>
+    public IReadOnlyCollection<int> GetSignedUpStudentIds(Guid eventId);
 }
