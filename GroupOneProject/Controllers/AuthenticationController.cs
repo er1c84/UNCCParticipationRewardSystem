@@ -1,34 +1,53 @@
-﻿using GroupOneProject.Contracts;
+using System.Security.Claims;
 using GroupOneProject.DTO;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using CampusAuthentication = GroupOneProject.Contracts.IAuthenticationService;
 
 namespace GroupOneProject.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class AuthenticationController : ControllerBase
+public class AuthenticationController(CampusAuthentication authentication) : ControllerBase
 {
-    private readonly IAuthenticationService _authenticationService;
-
-    public AuthenticationController(
-        IAuthenticationService authenticationService)
+    [HttpPost("login")]
+    public async Task<IActionResult> Login(LoginRequest request)
     {
-        _authenticationService = authenticationService;
+        var account = authentication.Authenticate(request.Email);
+        if (account is null)
+            return Unauthorized(new { message = "No account was found with that email address." });
+
+        var claims = new List<Claim>
+        {
+            new(ClaimTypes.NameIdentifier, account.UserId),
+            new(ClaimTypes.Email, account.Email),
+            new(ClaimTypes.Role, account.Role)
+        };
+        if (account.OrganizationId is Guid organizationId)
+            claims.Add(new Claim(CampusController.OrganizationClaim, organizationId.ToString()));
+        if (account.IsOrganizationAdmin)
+            claims.Add(new Claim(CampusController.AdminPolicy, "true"));
+
+        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+        await HttpContext.SignInAsync(new ClaimsPrincipal(identity),
+            new AuthenticationProperties { IsPersistent = true });
+        return Ok(account);
     }
 
-    [HttpPost("login")]
-    public IActionResult Login(LoginRequest request)
+    [Authorize]
+    [HttpGet("me")]
+    public IActionResult CurrentUser()
     {
-        var result = _authenticationService.Authenticate(request.Email);
+        var account = authentication.Authenticate(User.FindFirstValue(ClaimTypes.Email)!);
+        return account is null ? Unauthorized() : Ok(account);
+    }
 
-        if (result == null)
-        {
-            return Unauthorized(new
-            {
-                message = "No account was found with that email address."
-            });
-        }
-
-        return Ok(result);
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout()
+    {
+        await HttpContext.SignOutAsync();
+        return NoContent();
     }
 }

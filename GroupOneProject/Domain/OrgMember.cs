@@ -12,6 +12,7 @@ public class OrgMember
     public string Name { get; }
 
     public string Email { get; }
+    public bool IsOrganizationAdmin { get; }
 
     private readonly string _password;
 
@@ -29,7 +30,8 @@ public class OrgMember
     /// <exception cref="ArgumentNullException">
     /// Thrown when name, email, or password is null.
     /// </exception>
-    public OrgMember(Guid orgMemberId, Guid organizationId, string name, string email, string password)
+    public OrgMember(Guid orgMemberId, Guid organizationId, string name, string email, string password,
+        bool isOrganizationAdmin = false)
     {
         if (orgMemberId == Guid.Empty)
         {
@@ -59,6 +61,7 @@ public class OrgMember
         OrganizationId = organizationId;
         Name = name;
         Email = email;
+        IsOrganizationAdmin = isOrganizationAdmin;
         _password = password;
     }
     

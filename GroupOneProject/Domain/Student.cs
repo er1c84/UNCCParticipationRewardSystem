@@ -63,7 +63,7 @@ public class Student
                 "Points must be greater than zero.");
         }
 
-        Points += points;
+        Points = checked(Points + points);
     }
     
     /// <summary>

@@ -1,49 +1,46 @@
-﻿namespace GroupOneProject.Service;
-
-using Microsoft.Extensions.Configuration;
 using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using MimeKit;
 
-public class EmailService
-{
-    private readonly IConfiguration _configuration;
+namespace GroupOneProject.Service;
 
-    public EmailService(IConfiguration configuration)
+public class EmailService(IConfiguration configuration)
+{
+    public virtual bool SendEmail(string email, string subject, string body)
     {
-        _configuration = configuration;
-    }
-    
-    public bool SendEmail(string email, string subject, string body)
-    {
+        var settings = configuration.GetSection("Email");
+        var host = settings["Host"];
+        var sender = settings["Sender"];
+        var username = settings["Username"];
+        var password = settings["Password"];
+        if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(sender) ||
+            string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password) ||
+            !int.TryParse(settings["Port"], out var port) || port < 1 || port > 65535)
+            return false;
+
+        using var client = new SmtpClient { Timeout = 10000 };
         try
         {
             var message = new MimeMessage();
-            message.From.Add(new MailboxAddress("Campus Achievement System", _configuration["Email:Sender"]));
+            message.From.Add(new MailboxAddress("Campus Achievement System", sender));
             message.To.Add(MailboxAddress.Parse(email));
             message.Subject = subject;
-            message.Body = new TextPart("html")
-            {
-                Text = body
-            };
-            
-            using var client = new SmtpClient();
-            int port = int.Parse(_configuration["Email:Port"]);
-            string host = _configuration["Email:Host"];
+            message.Body = new TextPart("plain") { Text = body };
             client.Connect(host, port, SecureSocketOptions.StartTls);
-            string username = _configuration["Email:username"];
-            string password = _configuration["Email:password"];
             client.Authenticate(username, password);
             client.Send(message);
-            client.Disconnect(true);
         }
-        catch (Exception e)
+        catch (Exception ex)
         {
-            Console.WriteLine(e.Message);
+            Console.Error.WriteLine($"Reward email delivery failed ({ex.GetType().Name}).");
             return false;
         }
 
+        // Once the server accepts the message, a failed goodbye does not undo delivery.
+        try { client.Disconnect(true); }
+        catch (IOException) { }
+        catch (MailKit.ProtocolException) { }
         return true;
     }
 }
