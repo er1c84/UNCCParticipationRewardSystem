@@ -20,6 +20,6 @@ public class RewardFulfiller
 
     private string buildEmail(Student student, Reward reward)
     {
-        return "Hello " + student.Name + "\nYou have claimed the " + reward.RewardName + " reward!\nThank you for using the UNCC Student Achievement System!";
+        return "Hello " + student.Name + ",\n\nYou have claimed the " + reward.RewardName + " reward!\n\n[Insert claiming details here]\n\nThank you for using the UNCC Student Achievement System!";
     }
 }
