@@ -12,7 +12,13 @@ public class StudentService : IStudentService
 
     public StudentService()
     {
-        _students = new List<Student>();
+        //_students = new List<Student>();
+        
+        _students = new List<Student>
+        {
+            new Student(1, "John Smith", "john@example.com"),
+            new Student(2, "Jane Doe", "jane@example.com")
+        };
     }
 
     public void AddStudent(Student student)

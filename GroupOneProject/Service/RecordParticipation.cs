@@ -1,5 +1,6 @@
 ﻿using GroupOneProject.Contracts;
 using GroupOneProject.Domain;
+using GroupOneProject.DTO;
 
 namespace GroupOneProject.Service;
 
@@ -32,6 +33,16 @@ public class RecordParticipation
         if (activity == null)
         {
             return false;
+        }
+        
+        ParticipationRuleContext context = new ParticipationRuleContext(student, activity, DateTime.Now);
+        
+        foreach (var rule in activity.Rules)
+        {
+            var result = rule.Evaluate(context);
+
+            if (!result.IsValid)
+                return false;
         }
 
         ParticipationRecord record = new ParticipationRecord(

@@ -10,6 +10,52 @@ public class EventService : IActivityManager, IEventManager
 {
     private readonly List<Event> _events= new();
     
+    public EventService()
+    {
+        var alexOrganizationId = Guid.Parse(
+            "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+        );
+
+        var sarahOrganizationId = Guid.Parse(
+            "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"
+        );
+
+        _events = new List<Event>
+        {
+            // Alex's organization: 2 events
+            new Event(
+                Guid.NewGuid(),
+                "Fall Volunteer Fair",
+                new List<Guid> { alexOrganizationId }
+            ),
+
+            new Event(
+                Guid.NewGuid(),
+                "Campus Food Drive",
+                new List<Guid> { alexOrganizationId }
+            ),
+
+            // Sarah's organization: 3 events
+            new Event(
+                Guid.NewGuid(),
+                "Student Leadership Workshop",
+                new List<Guid> { sarahOrganizationId }
+            ),
+
+            new Event(
+                Guid.NewGuid(),
+                "Career Development Night",
+                new List<Guid> { sarahOrganizationId }
+            ),
+
+            new Event(
+                Guid.NewGuid(),
+                "Community Service Day",
+                new List<Guid> { sarahOrganizationId }
+            )
+        };
+    }
+    
     /// <inheritdoc />
     public void AddEvent(Event ev){
         

@@ -1,4 +1,5 @@
-﻿using GroupOneProject.Domain;
+﻿using System.Data;
+using GroupOneProject.Domain;
 
 namespace GroupOneProject.Contracts;
 
@@ -29,5 +30,16 @@ public interface IActivityBuilder
     /// <summary>
     /// Finishes construction of the activity
     /// </summary>
+    public IActivityBuilder SetRules(List<IParticipationRule> rules);
+    /// <summary>
+    ///  Sets the rules for the activity if there are any.
+    /// </summary>
+    /// <returns></returns>
+    public IActivityBuilder AddRule(IParticipationRule rule);
+    /// <summary>
+    ///  Add a rule to the activity.
+    /// </summary>
+    /// <returns></returns>
+    
     public Activity Build();
 }
