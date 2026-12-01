@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowRight, ChevronDown, GraduationCap, Mail } from 'lucide-react'
+import { ArrowRight, ChevronDown, Mail } from 'lucide-react'
 import { api, errorText } from './api'
 import { Brand } from './ui'
 import type { Account } from './types'
@@ -34,8 +34,7 @@ export default function Auth({ onLogin }: { onLogin: (account: Account) => void 
     <section className="auth-intro">
       <Brand />
       <div className="auth-story">
-        <div className="auth-emblem" aria-hidden="true"><GraduationCap size={51} strokeWidth={1.4} /></div>
-        <h1>Campus participation<br /> and rewards.</h1>
+        <h1>UNC Charlotte Campus participation and rewards.</h1>
         <p>Find campus events, earn points for taking part, and redeem them for rewards.</p>
       </div>
       <div className="auth-rings" aria-hidden="true" />

@@ -145,9 +145,8 @@ input[type=checkbox] { accent-color: var(--green); width: 16px; height: 16px; ma
 .auth-intro .brand-mark { background: #ffffff0b; border: 1px solid #ffffff45; }
 .auth-intro .brand small { color: #d6e7dd; }
 .auth-story { margin: auto 0; padding: 55px 0; position: relative; z-index: 1; }
-.auth-story h1 { font-size: clamp(38px,4.1vw,65px); font-weight: 650; line-height: 1.07; letter-spacing: -2px; }
+.auth-story h1 { font-size: clamp(38px,4.1vw,65px); font-weight: 650; line-height: 1.07; letter-spacing: -2px; text-wrap: balance; }
 .auth-story p { color: #d8e9df; font-size: 17px; max-width: 365px; margin-top: 19px; }
-.auth-emblem { width: 78px; height: 78px; display: grid; place-items: center; background: #ffffff0b; border: 1px solid #f0d59e83; border-radius: 23px; color: #f0d59e; margin: 0 0 28px; }
 .auth-rings { position: absolute; width: 430px; height: 430px; bottom: -245px; right: -100px; border: 1px solid #c8d29c55; border-radius: 50%; box-shadow: 0 0 0 42px #ffffff05, 0 0 0 43px #c8d29c38, 0 0 0 100px #ffffff03, 0 0 0 101px #c8d29c30; }
 .auth-form-wrap { display: grid; place-items: center; padding: 40px 24px; }
 .auth-form { width: min(100%,370px); }
@@ -190,7 +189,7 @@ input[type=checkbox] { accent-color: var(--green); width: 16px; height: 16px; ma
   .panel { padding: 16px; } .event-card { padding: 15px; gap: 12px; }
   .auth-page { grid-template-columns: 1fr; align-content: start; }
   .auth-intro { padding: 22px 26px; } .auth-story { padding: 22px 0 3px; }
-  .auth-story h1 { font-size: 30px; letter-spacing: -.8px; } .auth-story h1 br, .auth-emblem { display: none; }
+  .auth-story h1 { font-size: 30px; letter-spacing: -.8px; }
   .auth-story p { margin-top: 8px; font-size: 14px; } .auth-form-wrap { padding: 30px 22px; }
 }
 @media (max-width: 490px) {
