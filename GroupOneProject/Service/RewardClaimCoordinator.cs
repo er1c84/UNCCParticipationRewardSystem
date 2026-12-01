@@ -5,9 +5,9 @@ namespace GroupOneProject.Service;
 
 public class RewardClaimCoordinator
 {
-    private IRewardService _rewardService;
-    private IStudentService _studentService;
-    private RewardFulfiller _rewardFulfiller;
+    private readonly IRewardService _rewardService;
+    private readonly IStudentService _studentService;
+    private readonly RewardFulfiller _rewardFulfiller;
 
     public RewardClaimCoordinator(IRewardService rewardService, IStudentService studentService, RewardFulfiller rewardFulfiller)
     {
@@ -16,33 +16,35 @@ public class RewardClaimCoordinator
         _rewardFulfiller = rewardFulfiller;
     }
 
-    public bool ClaimReward(Guid rewardId, int studentId)
+    public bool ClaimReward(Guid rewardId, int studentId) =>
+        TryClaim(rewardId, studentId) == RewardClaimStatus.Claimed;
+
+    public RewardClaimStatus TryClaim(Guid rewardId, int studentId)
     {
         Reward reward = _rewardService.FindReward(rewardId);
         Student student = _studentService.FindStudent(studentId);
 
         if (reward.Quantity <= 0)
         {
-            Console.Write("Reward is not in stock.");
-            return false;
+            return RewardClaimStatus.OutOfStock;
         }
         if (reward.Cost > student.Points)
         {
-            Console.Write("Student does not have enough points to claim this reward.");
-            return false;
+            return RewardClaimStatus.InsufficientPoints;
         }
         
         //fufill reward
         if (!_rewardFulfiller.FufillReward(student, reward))
         {
-            Console.WriteLine("Error: Reward could not be fulfilled.");
-            return false;
+            return RewardClaimStatus.EmailFailed;
         }
         
         //reward claimed
         _rewardService.DecreaseRewardQuantity(rewardId, 1);
         _studentService.UpdateStudentPoints(studentId, 0 - reward.Cost);
 
-        return true;
+        return RewardClaimStatus.Claimed;
     }
 }
+
+public enum RewardClaimStatus { Claimed, OutOfStock, InsufficientPoints, EmailFailed }

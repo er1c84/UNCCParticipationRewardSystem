@@ -22,11 +22,11 @@ public class Reward
         }
         if (cost <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(cost) + "must be >= 0");
+            throw new ArgumentOutOfRangeException(nameof(cost), "A reward must cost at least one point.");
         }
         if (quantity <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(quantity) + "must be >= 0");
+            throw new ArgumentOutOfRangeException(nameof(quantity), "Starting stock must be at least one.");
         }
         
         RewardID = rewardId;

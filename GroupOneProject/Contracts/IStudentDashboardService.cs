@@ -29,4 +29,7 @@ public interface IStudentDashboardService
     /// Thrown when studentId is less than 0.
     /// </exception>
     void DisplayDashboard(int studentId);
+
+    int GetTotalActivitiesCompletedForStudent(int studentId);
+    int GetTotalEventsParticipatedForStudent(int studentId);
 }

@@ -1,256 +1,144 @@
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Activity, ArrowLeft, CalendarDays, CircleAlert, CircleCheck, Gift, LayoutDashboard, LogOut, Menu, Ticket, X } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { api, ApiError, errorText, loadWorkspace } from './api'
+import Auth from './Auth'
+import EventDetails from './EventDetails'
+import EventList from './EventList'
+import { History, Overview } from './Overview'
+import Rewards from './Rewards'
+import { Brand, Empty, Loading } from './ui'
+import { initials } from './format'
+import type { Account, Page, RunAction, WorkspaceData } from './types'
+import './App.css'
 
-import { useEffect, useState } from "react";
+function subscribeHash(listener: () => void) {
+  window.addEventListener('hashchange', listener)
+  return () => window.removeEventListener('hashchange', listener)
+}
+const currentHash = () => window.location.hash.slice(1) || '/dashboard'
 
-interface Event {
-    eventId: string;
-    eventName: string;
+function Workspace({ account, endSession }: { account: Account; endSession: () => void }) {
+  const [data, setData] = useState<WorkspaceData | null>(null)
+  const [loadError, setLoadError] = useState('')
+  const [notice, setNotice] = useState<{ text: string; error?: boolean } | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const sequence = useRef(0)
+  const actionPending = useRef(false)
+  const hash = useSyncExternalStore(subscribeHash, currentHash)
+  const [, pageName, eventId] = hash.split('/')
+  const student = account.role === 'Student'
+  const role = student ? 'Student' : account.isOrganizationAdmin ? 'Organization admin' : 'Organization member'
+  const nav: [Page, string, LucideIcon][] = [
+    ['dashboard', 'Dashboard', LayoutDashboard], ['events', student ? 'Browse events' : 'Organization events', CalendarDays],
+    ...(student ? [['registrations', 'My registrations', Ticket], ['history', 'Activity history', Activity]] as [Page, string, LucideIcon][] : []),
+    ['rewards', 'Rewards', Gift],
+  ]
+  const page = nav.find(([id]) => id === pageName)?.[0] ?? 'dashboard'
+  const heading = page === 'dashboard' ? (student ? 'Student dashboard' : 'Organization dashboard')
+    : page === 'events' && eventId ? 'Event details' : nav.find(([id]) => id === page)![1]
+
+  const refresh = useCallback((signal?: AbortSignal) => {
+    const request = ++sequence.current
+    return loadWorkspace(account, signal).then(fresh => {
+      if (signal?.aborted || request !== sequence.current) return
+      setData(fresh)
+      setLoadError('')
+    }).catch(cause => {
+      if (signal?.aborted || request !== sequence.current) return
+      if (cause instanceof ApiError && cause.status === 401) endSession()
+      else setLoadError(errorText(cause))
+    })
+  }, [account, endSession])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const update = () => { void refresh(controller.signal) }
+    update()
+    window.addEventListener('focus', update)
+    return () => { controller.abort(); window.removeEventListener('focus', update) }
+  }, [refresh, hash])
+
+  const run: RunAction = async (operation, text) => {
+    if (actionPending.current) throw new Error('Please wait for the current action.')
+    actionPending.current = true
+    setBusy(true)
+    setNotice(null)
+    try {
+      await operation()
+      setNotice({ text })
+      await refresh()
+    } catch (cause) {
+      if (cause instanceof ApiError && cause.status === 401) endSession()
+      else { setNotice({ text: errorText(cause), error: true }); await refresh() }
+      throw cause
+    } finally { actionPending.current = false; setBusy(false) }
+  }
+
+  async function logout() {
+    try { await api('/authentication/logout', 'POST'); endSession() }
+    catch (cause) { setNotice({ text: errorText(cause), error: true }) }
+  }
+
+  const event = data?.events.find(item => item.eventId === eventId)
+  return <div className="app-shell">
+    <aside className="sidebar">
+      <div className="brand-bar"><Brand /><button className="icon-button menu-toggle" aria-expanded={menuOpen} aria-controls="campus-nav"
+        aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button></div>
+      <nav id="campus-nav" aria-label="Main navigation" className={menuOpen ? 'open' : ''}>
+        {nav.map(([id, label, Icon]) => <a key={id} aria-current={page === id ? 'page' : undefined}
+          href={'#/' + id} onClick={() => { setMenuOpen(false); setNotice(null) }}><Icon size={19} />{label}</a>)}
+      </nav>
+      <div className="account-block"><span className="avatar">{initials(account.name)}</span>
+        <div className="account-text"><strong>{account.name}</strong><small>{role}</small></div>
+        <button type="button" className="icon-button" aria-label="Sign out" title="Sign out" disabled={busy} onClick={logout}><LogOut size={18} /></button></div>
+    </aside>
+    <div className="workspace">
+      <header className="top-bar"><div><h1>{heading}</h1>
+        <p>{page === 'dashboard' ? 'Welcome back, ' + account.name.split(' ')[0] + '.' : account.name}</p></div>
+        <span className="header-date"><CalendarDays size={15} />{new Date().toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
+      </header>
+      <main className="page-content" id="main-content">
+        {notice && <div className={'notice ' + (notice.error ? 'error' : '')} role={notice.error ? 'alert' : 'status'}>
+          {notice.error ? <CircleAlert size={18} /> : <CircleCheck size={18} />}<span>{notice.text}</span>
+          <button className="icon-button" aria-label="Dismiss message" onClick={() => setNotice(null)}><X size={15} /></button></div>}
+        {loadError ? <div className="panel"><Empty icon={CircleAlert} title="Unable to load the dashboard"><p>{loadError}</p>
+            <button className="button subtle" onClick={() => void refresh()}>Try again</button></Empty></div>
+          : !data ? <Loading /> : <>
+            {page === 'dashboard' && <Overview data={data} account={account} run={run} busy={busy} />}
+            {page === 'events' && !eventId && <EventList events={data.events} account={account} run={run} busy={busy} />}
+            {page === 'events' && eventId && (event
+              ? <EventDetails key={eventId} event={event} account={account} students={data.students} run={run} busy={busy} />
+              : <div className="panel"><Empty icon={CalendarDays} title="This event is unavailable">
+                <a href="#/events" className="text-link"><ArrowLeft size={15} /> Back to events</a></Empty></div>)}
+            {page === 'registrations' && <EventList mode="registered" events={data.events} account={account} run={run} busy={busy} />}
+            {page === 'history' && data.dashboard && <History dashboard={data.dashboard} />}
+            {page === 'rewards' && <Rewards rewards={data.rewards} points={data.dashboard?.points ?? 0} account={account} run={run} busy={busy} />}
+          </>}
+      </main>
+    </div>
+  </div>
 }
 
-function App() {
-    const [email, setEmail] = useState("");
-    const [loggedInEmail, setLoggedInEmail] = useState<string | null>(null);
-    const [loggedInRole, setLoggedInRole] = useState<string | null>(null);
-    const [organizationId, setOrganizationId] = useState<string | null>(null);
-
-    const [error, setError] = useState("");
-    const [view, setView] = useState("dashboard");
-
-    const [events, setEvents] = useState<Event[]>([]);
-    const [eventsError, setEventsError] = useState("");
-    const [loadingEvents, setLoadingEvents] = useState(false);
-
-    useEffect(() => {
-        const cookies = document.cookie.split("; ");
-
-        const emailCookie = cookies.find(row =>
-            row.startsWith("demoUserEmail=")
-        );
-
-        const roleCookie = cookies.find(row =>
-            row.startsWith("demoUserRole=")
-        );
-
-        const organizationCookie = cookies.find(row =>
-            row.startsWith("demoOrganizationId=")
-        );
-
-        if (emailCookie && roleCookie) {
-            setLoggedInEmail(
-                decodeURIComponent(emailCookie.split("=")[1])
-            );
-
-            setLoggedInRole(
-                decodeURIComponent(roleCookie.split("=")[1])
-            );
-        }
-
-        if (organizationCookie) {
-            setOrganizationId(
-                decodeURIComponent(organizationCookie.split("=")[1])
-            );
-        }
-    }, []);
-
-    useEffect(() => {
-        if (view !== "events" || !organizationId) {
-            return;
-        }
-
-        const fetchEvents = async () => {
-            setLoadingEvents(true);
-            setEventsError("");
-
-            try {
-                const response = await fetch(
-                    `http://localhost:5000/api/events/organization/${organizationId}`
-                );
-
-                if (!response.ok) {
-                    throw new Error("Unable to retrieve events.");
-                }
-
-                const data = await response.json();
-                setEvents(data);
-            }
-            catch {
-                setEventsError("Could not load organization events.");
-            }
-            finally {
-                setLoadingEvents(false);
-            }
-        };
-
-        fetchEvents();
-    }, [view, organizationId]);
-
-    const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        setError("");
-
-        try {
-            const response = await fetch(
-                "http://localhost:5000/api/authentication/login",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        email: email.trim()
-                    })
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                setError(data.message || "Login failed.");
-                return;
-            }
-
-            document.cookie =
-                `demoUserEmail=${encodeURIComponent(data.email)}; max-age=604800; path=/; SameSite=Lax`;
-
-            document.cookie =
-                `demoUserRole=${encodeURIComponent(data.role)}; max-age=604800; path=/; SameSite=Lax`;
-
-            document.cookie =
-                "demoOrganizationId=; max-age=0; path=/; SameSite=Lax";
-
-            setLoggedInEmail(data.email);
-            setLoggedInRole(data.role);
-            setOrganizationId(data.organizationId ?? null);
-            setView("dashboard");
-        }
-        catch {
-            setError("Unable to connect to the server.");
-        }
-    };
-
-    const handleLogout = () => {
-        document.cookie =
-            "demoUserEmail=; max-age=0; path=/; SameSite=Lax";
-
-        document.cookie =
-            "demoUserRole=; max-age=0; path=/; SameSite=Lax";
-
-        document.cookie =
-            "demoOrganizationId=; max-age=0; path=/; SameSite=Lax";
-
-        setLoggedInEmail(null);
-        setLoggedInRole(null);
-        setOrganizationId(null);
-        setEmail("");
-        setView("dashboard");
-    };
-
-    if (loggedInEmail) {
-        return (
-            <main>
-                <h1>UNCC Student Achievement System</h1>
-
-                <p>Welcome, {loggedInEmail}</p>
-
-                {loggedInRole === "OrgMember" && (
-                    <>
-                        {view === "dashboard" && (
-                            <>
-                                <h2>Organization Dashboard</h2>
-
-                                <button onClick={() => setView("awards")}>
-                                    My Awards
-                                </button>
-
-                                <button onClick={() => setView("events")}>
-                                    Organization Events
-                                </button>
-                            </>
-                        )}
-
-                        {view === "events" && (
-                            <>
-                                <h2>Organization Events</h2>
-
-                                <button onClick={() => setView("dashboard")}>
-                                    Back to Dashboard
-                                </button>
-
-                                {loadingEvents && <p>Loading events...</p>}
-
-                                {eventsError && <p>{eventsError}</p>}
-
-                                {!loadingEvents && !eventsError && events.length === 0 && (
-                                    <p>No events found for your organization.</p>
-                                )}
-
-                                <ul>
-                                    {events.map(event => (
-                                        <li key={event.eventId}>
-                                            {event.eventName}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </>
-                        )}
-
-                        {view === "awards" && (
-                            <>
-                                <h2>My Awards</h2>
-
-                                <p>Awards will be displayed here.</p>
-
-                                <button onClick={() => setView("dashboard")}>
-                                    Back to Dashboard
-                                </button>
-                            </>
-                        )}
-                    </>
-                )}
-
-                {loggedInRole === "Student" && (
-                    <>
-                        <h2>Student Dashboard</h2>
-                        <p>Your student dashboard will go here.</p>
-                    </>
-                )}
-
-                <button onClick={handleLogout}>
-                    Logout
-                </button>
-            </main>
-        );
-    }
-
-    return (
-        <main>
-            <h1>UNCC Student Achievement System</h1>
-
-            <h2>Login</h2>
-
-            <form onSubmit={handleLogin}>
-                <div>
-                    <label htmlFor="email">UNCC Email</label>
-                    <br />
-
-                    <input
-                        id="email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="redacted-3b63a36a52@example.com"
-                        required
-                    />
-                </div>
-
-                {error && <p>{error}</p>}
-
-                <button type="submit">
-                    Login
-                </button>
-            </form>
-        </main>
-    );
+export default function App() {
+  const [account, setAccount] = useState<Account | null | undefined>(undefined)
+  const [startupError, setStartupError] = useState('')
+  const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    let active = true
+    api<Account>('/authentication/me').then(user => { if (active) { setStartupError(''); setAccount(user) } })
+      .catch(cause => {
+        if (!active) return
+        if (cause instanceof ApiError && cause.status === 401) { setAccount(null); setStartupError('') }
+        else setStartupError(errorText(cause))
+      })
+    return () => { active = false }
+  }, [attempt])
+  const endSession = useCallback(() => { setAccount(null); window.location.hash = '/dashboard' }, [])
+  if (startupError) return <main className="bootstrap"><Brand /><p role="alert">{startupError}</p>
+    <button className="button primary" onClick={() => setAttempt(n => n + 1)}>Try again</button></main>
+  if (account === undefined) return <main className="bootstrap"><Brand /><Loading /></main>
+  if (!account) return <Auth onLogin={user => { window.location.hash = '/dashboard'; setAccount(user) }} />
+  return <Workspace key={account.role + account.userId} account={account} endSession={endSession} />
 }
-
-export default App;
-
