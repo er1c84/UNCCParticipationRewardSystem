@@ -6,7 +6,7 @@ namespace GroupOneProject.Service.Registration;
 // Pattern reference and implementation assistance:
 // see RegistrationHandler.cs.
 
-internal sealed class StudentRegistrationService
+public sealed class StudentRegistrationService
 {
     private readonly RegistrationHandler _first;
 

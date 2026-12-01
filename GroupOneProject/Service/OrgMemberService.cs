@@ -19,12 +19,13 @@ public class OrgMemberService : IOrgMemberService
                 Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                 "Alex Johnson",
                 "volunteers-admin@example.com",
-                "password"
+                "password",
+                isOrganizationAdmin: true
             ),
 
             new OrgMember(
                 Guid.Parse("22222222-2222-2222-2222-222222222222"),
-                Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                 "Sarah Williams",
                 "career-member@example.com",
                 "password"

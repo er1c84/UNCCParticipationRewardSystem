@@ -65,7 +65,7 @@ public class RewardService : IRewardService
         {
             throw new ArgumentException("amount must be positive");
         }
-        reward.Quantity += amount;
+        reward.Quantity = checked(reward.Quantity + amount);
     }
     
     public void DecreaseRewardQuantity(Guid rewardId, int amount)
@@ -75,7 +75,7 @@ public class RewardService : IRewardService
         {
             throw new ArgumentException("amount must be positive");
         }
-        reward.Quantity -= amount;
+        reward.updateQuantity(amount);
     }
 
     public Reward FindReward(Guid rewardId)

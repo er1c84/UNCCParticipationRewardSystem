@@ -51,7 +51,8 @@ public class AuthenticationService : IAuthenticationService
                 orgMember.Name,
                 orgMember.Email,
                 "OrgMember",
-                orgMember.OrganizationId
+                orgMember.OrganizationId,
+                orgMember.IsOrganizationAdmin
             );
         }
 
