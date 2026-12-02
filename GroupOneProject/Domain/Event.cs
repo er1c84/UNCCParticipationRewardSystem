@@ -19,6 +19,9 @@ public class Event : IEventSignup
 
     // Stores the IDs of students signed up for this event.
     private readonly HashSet<int> _signedUpStudentIds = new();
+    
+    public DateTime StartTime { get; }
+    public DateTime EndTime { get; }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Event"/> class.
@@ -28,6 +31,8 @@ public class Event : IEventSignup
     /// <param name="organizationIds">
     /// The organizations associated with the event.
     /// </param>
+    /// <param name="startTime">The start time of the activity.</param>
+    /// <param name="endTime">The end time of the activity.</param>
     /// <exception cref="ArgumentException">
     /// Thrown when the event identifier is empty.
     /// </exception>
@@ -37,7 +42,7 @@ public class Event : IEventSignup
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="eventName"/> or <paramref name="organizationIds"/> is null.
     /// </exception>
-    public Event(Guid eventId, string eventName, List<Guid> organizationIds)
+    public Event(Guid eventId, string eventName, List<Guid> organizationIds, DateTime startTime, DateTime endTime)
     {
         if (eventId == Guid.Empty)
         {
@@ -57,10 +62,14 @@ public class Event : IEventSignup
         {
             throw new ArgumentOutOfRangeException(nameof(organizationIds));
         }
+        if (endTime <= startTime) throw new ArgumentOutOfRangeException(nameof(endTime));
+        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(endTime, startTime, nameof(startTime));
 
         EventId = eventId;
         EventName = eventName;
         OrganizationIds = organizationIds;
+        StartTime = startTime;
+        EndTime = endTime;
 
         _activities = new ActivityRepository();
         _activities.AddActivity(new Activity(Guid.NewGuid(), "Attend", "Attend the event"));
@@ -99,10 +108,18 @@ public class Event : IEventSignup
     /// <param name="activity">The activity to add to the repository.</param>
     /// <exception cref="ArgumentNullException"> Thrown when <paramref name="activity"/> is null. </exception>
     /// <exception cref="ArgumentException">
-    /// Thrown when an activity with the given activity's id already exists.
+    /// Thrown when an activity with the given activity's id already exists or start xor end time is null.
     /// </exception>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when activity times are outside event times.</exception>
     public void AddActivity(Activity activity)
     {
+        
+        if (activity.StartTime != null ^  activity.EndTime != null)
+        {
+            throw new ArgumentException("Activity start and end time both must be specified if one is input", nameof(activity.StartTime));
+        }
+        if (activity.StartTime < StartTime || 
+        activity.EndTime > EndTime) throw new ArgumentOutOfRangeException(nameof(activity));
         _activities.AddActivity(activity);
     }
 
