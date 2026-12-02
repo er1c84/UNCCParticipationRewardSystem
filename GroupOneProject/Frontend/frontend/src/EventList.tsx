@@ -51,9 +51,54 @@ export default function EventList({ events, account, run, busy, mode = 'all' }: 
           </div>
         </article>
       })}</div>}
-    {creating && <FormDialog title="Create event" submitLabel="Create event" close={() => setCreating(false)}
-      submit={fields => run(() => api('/events', 'POST', { name: field(fields, 'name') }), 'Event created.')}>
-      <label>Event name<input name="name" required autoFocus /></label>
+
+    {creating && <FormDialog
+        title="Create event"
+        submitLabel="Create event"
+        close={() => setCreating(false)}
+        submit={fields => {
+          const startTime = `${field(fields, 'startDate')}T${field(fields, 'startTime')}:00`;
+          const endTime = `${field(fields, 'endDate')}T${field(fields, 'endTime')}:00`;
+
+          if (new Date(startTime) >= new Date(endTime)) {
+            throw new Error('End time must be after start time.');
+          }
+
+          return run(
+              () => api('/events', 'POST', {
+                name: field(fields, 'name'),
+                startTime,
+                endTime
+              }),
+              'Event created.'
+          ).then(() => setCreating(false));
+        }}
+    >
+      <label>
+        Event name
+        <input name="name" required autoFocus />
+      </label>
+
+      <label>
+        Start date
+        <input name="startDate" type="date" required />
+      </label>
+      
+      <label>
+        End date
+        <input name="endDate" type="date" required />
+      </label>
+
+      <label>
+        Start time
+        <input name="startTime" type="time" required />
+      </label>
+      
+      <label>
+        End time
+        <input name="endTime" type="time" required />
+      </label>
     </FormDialog>}
+
   </section>
 }
