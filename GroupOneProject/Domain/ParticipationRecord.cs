@@ -25,7 +25,7 @@ public class ParticipationRecord
     /// Thrown when the student or activity is null.
     /// </exception>
     /// <exception cref="ArgumentOutOfRangeException">
-    /// Thrown when the participation time is in the future.
+    /// Thrown when the participation time is in the future or not within activity times.
     /// </exception>
     public ParticipationRecord(
         Guid id,
@@ -47,6 +47,11 @@ public class ParticipationRecord
             throw new ArgumentOutOfRangeException(
                 nameof(occurredAt),
                 "Participation cannot be recorded in the future.");
+        }
+        
+        if (activity.StartTime != null && (activity.StartTime > occurredAt || activity.EndTime < occurredAt))
+        {
+            throw new ArgumentOutOfRangeException( nameof(activity),"Participation not within activity times");
         }
 
         // NEW: Validate the event ID when one is provided.
