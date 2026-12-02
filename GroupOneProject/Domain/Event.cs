@@ -104,7 +104,9 @@ public class Event : IEventSignup
         return _signedUpStudentIds.ToArray();
     }
 
-    /// <summary> Adds an activity to the repository. </summary>
+    /// <summary>
+    /// Adds an activity to the repository, checking its times and updating them to match the event if they are null.
+    /// </summary>
     /// <param name="activity">The activity to add to the repository.</param>
     /// <exception cref="ArgumentNullException"> Thrown when <paramref name="activity"/> is null. </exception>
     /// <exception cref="ArgumentException">
@@ -118,8 +120,15 @@ public class Event : IEventSignup
         {
             throw new ArgumentException("Activity start and end time both must be specified if one is input", nameof(activity.StartTime));
         }
-        if (activity.StartTime < StartTime || 
-        activity.EndTime > EndTime) throw new ArgumentOutOfRangeException(nameof(activity));
+
+        if (activity.StartTime != null)
+        {
+            if (activity.StartTime < StartTime || activity.EndTime > EndTime) throw new ArgumentOutOfRangeException(nameof(activity));
+        }
+        else
+        {
+            activity.SetStartAndEndTimes(StartTime, EndTime);
+        }
         _activities.AddActivity(activity);
     }
 
