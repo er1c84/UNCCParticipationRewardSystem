@@ -1,4 +1,4 @@
-using GroupOneProject.Contracts;
+﻿using GroupOneProject.Contracts;
 using GroupOneProject.Domain;
 using GroupOneProject.Service;
 using GroupOneProject.Service.ParticipationRules;
@@ -26,6 +26,7 @@ public class EventsController(IEventManager events, IActivityManager activities,
                 return new
                 {
                     e.EventId, e.EventName,
+                    e.StartTime, e.EndTime,
                     registrationCount = roster.Count,
                     registered = studentId.HasValue && roster.Contains(studentId.Value),
                     registeredStudentIds = organizer ? roster.ToArray() : null,
@@ -54,7 +55,7 @@ public class EventsController(IEventManager events, IActivityManager activities,
     [HttpPost]
     public IActionResult Create(EventRequest input)
     {
-        var ev = new Event(Guid.NewGuid(), input.Name.Trim(), [CurrentOrganizationId]);
+        var ev = new Event(Guid.NewGuid(), input.Name.Trim(), [CurrentOrganizationId],  input.StartTime, input.EndTime);
         events.AddEvent(ev);
         return Ok(new { ev.EventId, ev.EventName });
     }
@@ -117,7 +118,11 @@ public class EventsController(IEventManager events, IActivityManager activities,
     private bool OwnsEvent(Guid eventId) => events.GetEvent(eventId).OrganizationIds.Contains(CurrentOrganizationId);
 }
 
-public record EventRequest(string Name);
+public record EventRequest(
+    string Name,
+    DateTime StartTime,
+    DateTime EndTime
+);
 public record ActivityRequest(string Name, string Description, int? PointValue, string? Location,
     DateTimeOffset? StartTime, DateTimeOffset? EndTime, bool PreventDuplicates, bool CheckExpiration);
 public record AttendanceRequest(int StudentId);

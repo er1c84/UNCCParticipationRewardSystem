@@ -23,6 +23,8 @@ export interface Activity {
 export interface CampusEvent {
   eventId: string
   eventName: string
+  startTime: string | null
+  endTime: string | null
   registrationCount: number
   registered: boolean
   registeredStudentIds: number[] | null
@@ -59,4 +61,11 @@ export interface WorkspaceData {
 }
 
 export type RunAction = (operation: () => Promise<unknown>, message: string) => Promise<void>
-export type Page = 'dashboard' | 'events' | 'registrations' | 'history' | 'rewards'
+
+export type Page =
+    | 'dashboard'
+    | 'calendar'
+    | 'events'
+    | 'registrations'
+    | 'history'
+    | 'rewards'

@@ -26,32 +26,42 @@ public class EventService : IActivityManager, IEventManager
             new Event(
                 Guid.NewGuid(),
                 "Fall Volunteer Fair",
-                new List<Guid> { alexOrganizationId }
+                new List<Guid> { alexOrganizationId },
+                DateTime.Today.AddDays(5).AddHours(8),
+                DateTime.Today.AddDays(5).AddHours(18)
             ),
 
             new Event(
                 Guid.NewGuid(),
                 "Campus Food Drive",
-                new List<Guid> { alexOrganizationId }
+                new List<Guid> { alexOrganizationId },
+                DateTime.Today.AddDays(2).AddHours(7),
+                DateTime.Today.AddDays(2).AddHours(11)
             ),
 
             // Sarah's organization: 3 events
             new Event(
                 Guid.NewGuid(),
                 "Student Leadership Workshop",
-                new List<Guid> { sarahOrganizationId }
+                new List<Guid> { sarahOrganizationId },
+                DateTime.Today.AddDays(3).AddHours(10),
+                DateTime.Today.AddDays(3).AddHours(13)
             ),
 
             new Event(
                 Guid.NewGuid(),
                 "Career Development Night",
-                new List<Guid> { sarahOrganizationId }
+                new List<Guid> { sarahOrganizationId },
+                DateTime.Today.AddDays(4).AddHours(20),
+                DateTime.Today.AddDays(4).AddHours(23)
             ),
 
             new Event(
                 Guid.NewGuid(),
                 "Community Service Day",
-                new List<Guid> { sarahOrganizationId }
+                new List<Guid> { sarahOrganizationId },
+                DateTime.Today.AddDays(2).AddHours(8),
+                DateTime.Today.AddDays(2).AddHours(20)
             )
         };
     }

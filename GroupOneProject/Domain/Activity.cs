@@ -8,8 +8,8 @@ public class Activity
     public String Name { get; }
     public String Description { get; }
     public int PointValue { get; }
-    public DateTime? StartTime { get; }
-    public DateTime? EndTime { get; }
+    public DateTime? StartTime { get; private set;  }
+    public DateTime? EndTime { get; private set; }
     public String? LocationInVenue { get; }
     
     public IReadOnlyList<IParticipationRule>  Rules { get; }
@@ -26,6 +26,7 @@ public class Activity
     /// <param name="startTime">The start time of the activity.</param>
     /// <param name="endTime">The end time of the activity.</param>
     /// <param name="locationInVenue">The location of the activity within the event.</param>
+    /// <param name="rules">The rules that the activity must follow.</param>
     /// <exception cref="ArgumentException">
     /// Thrown when activityId is empty, activity name is empty, activity description is empty,
     /// or if only one activity start or end time is specified.
@@ -59,4 +60,17 @@ public class Activity
         Rules = (rules ?? Array.Empty<IParticipationRule>()).ToList().AsReadOnly();
     }
     
+    /// <summary> Sets activity start and end times. </summary>
+    /// <param name="startTime">The start time of the activity.</param>
+    /// <param name="endTime">The end time of the activity.</param>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// Thrown when end time is not later than start time.
+    /// </exception>
+    public void SetStartAndEndTimes(DateTime startTime, DateTime endTime)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(endTime, startTime, nameof(startTime));
+        
+        StartTime = startTime;
+        EndTime = endTime;
+    }
 }
