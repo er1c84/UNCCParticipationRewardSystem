@@ -9,7 +9,9 @@ import { History, Overview } from './Overview'
 import Rewards from './Rewards'
 import { Brand, Empty, Loading } from './ui'
 import { initials } from './format'
+import Calendar from './Calendar'
 import type { Account, Page, RunAction, WorkspaceData } from './types'
+import CircusTent from './assets/CircusTent'
 import './App.css'
 
 function subscribeHash(listener: () => void) {
@@ -30,11 +32,16 @@ function Workspace({ account, endSession }: { account: Account; endSession: () =
   const [, pageName, eventId] = hash.split('/')
   const student = account.role === 'Student'
   const role = student ? 'Student' : account.isOrganizationAdmin ? 'Organization admin' : 'Organization member'
+
   const nav: [Page, string, LucideIcon][] = [
-    ['dashboard', 'Dashboard', LayoutDashboard], ['events', student ? 'Browse events' : 'Organization events', CalendarDays],
+    ['dashboard', 'Dashboard', LayoutDashboard],
+    ['calendar', 'Calendar', CalendarDays],
+    ['events', student ? 'Browse events' : 'Organization events', CircusTent],
     ...(student ? [['registrations', 'My registrations', Ticket], ['history', 'Activity history', Activity]] as [Page, string, LucideIcon][] : []),
     ['rewards', 'Rewards', Gift],
   ]
+  
+  
   const page = nav.find(([id]) => id === pageName)?.[0] ?? 'dashboard'
   const heading = page === 'dashboard' ? (student ? 'Student dashboard' : 'Organization dashboard')
     : page === 'events' && eventId ? 'Event details' : nav.find(([id]) => id === page)![1]
@@ -107,7 +114,8 @@ function Workspace({ account, endSession }: { account: Account; endSession: () =
             <button className="button subtle" onClick={() => void refresh()}>Try again</button></Empty></div>
           : !data ? <Loading /> : <>
             {page === 'dashboard' && <Overview data={data} account={account} run={run} busy={busy} />}
-            {page === 'events' && !eventId && <EventList events={data.events} account={account} run={run} busy={busy} />}
+              {page === 'calendar' && <Calendar events={data.events} />}
+              {page === 'events' && !eventId && <EventList events={data.events} account={account} run={run} busy={busy} />}
             {page === 'events' && eventId && (event
               ? <EventDetails key={eventId} event={event} account={account} students={data.students} run={run} busy={busy} />
               : <div className="panel"><Empty icon={CalendarDays} title="This event is unavailable">
@@ -142,3 +150,5 @@ export default function App() {
   if (!account) return <Auth onLogin={user => { window.location.hash = '/dashboard'; setAccount(user) }} />
   return <Workspace key={account.role + account.userId} account={account} endSession={endSession} />
 }
+
+

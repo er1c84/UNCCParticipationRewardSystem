@@ -19,6 +19,10 @@ public class Event : IEventSignup
 
     // Stores the IDs of students signed up for this event.
     private readonly HashSet<int> _signedUpStudentIds = new();
+    
+    public DateTime StartTime { get; }
+    
+    public DateTime EndTime { get; }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Event"/> class.
@@ -37,7 +41,7 @@ public class Event : IEventSignup
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="eventName"/> or <paramref name="organizationIds"/> is null.
     /// </exception>
-    public Event(Guid eventId, string eventName, List<Guid> organizationIds)
+    public Event(Guid eventId, string eventName, List<Guid> organizationIds, DateTime startTime, DateTime endTime)
     {
         if (eventId == Guid.Empty)
         {
@@ -64,6 +68,8 @@ public class Event : IEventSignup
 
         _activities = new ActivityRepository();
         _activities.AddActivity(new Activity(Guid.NewGuid(), "Attend", "Attend the event"));
+        StartTime = startTime;
+        EndTime = endTime;
     }
 
     /// <summary>

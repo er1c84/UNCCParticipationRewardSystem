@@ -22,36 +22,44 @@ public class EventService : IActivityManager, IEventManager
 
         _events = new List<Event>
         {
-            // Alex's organization: 2 events
             new Event(
                 Guid.NewGuid(),
                 "Fall Volunteer Fair",
-                new List<Guid> { alexOrganizationId }
+                new List<Guid> { alexOrganizationId },
+                new DateTime(2026, 12, 10, 10, 0, 0),
+                new DateTime(2026, 12, 14, 16, 0, 0)
             ),
 
             new Event(
                 Guid.NewGuid(),
                 "Campus Food Drive",
-                new List<Guid> { alexOrganizationId }
+                new List<Guid> { alexOrganizationId },
+                new DateTime(2026, 12, 15, 9, 0, 0),
+                new DateTime(2026, 12, 15, 17, 0, 0)
             ),
 
-            // Sarah's organization: 3 events
             new Event(
                 Guid.NewGuid(),
                 "Student Leadership Workshop",
-                new List<Guid> { sarahOrganizationId }
+                new List<Guid> { sarahOrganizationId },
+                new DateTime(2026, 12, 12, 13, 0, 0),
+                new DateTime(2026, 12, 12, 15, 0, 0)
             ),
 
             new Event(
                 Guid.NewGuid(),
                 "Career Development Night",
-                new List<Guid> { sarahOrganizationId }
+                new List<Guid> { sarahOrganizationId },
+                new DateTime(2026, 12, 17, 18, 0, 0),
+                new DateTime(2026, 12, 17, 20, 0, 0)
             ),
 
             new Event(
                 Guid.NewGuid(),
                 "Community Service Day",
-                new List<Guid> { sarahOrganizationId }
+                new List<Guid> { sarahOrganizationId },
+                new DateTime(2026, 12, 20, 8, 0, 0),
+                new DateTime(2026, 12, 20, 12, 0, 0)
             )
         };
     }
