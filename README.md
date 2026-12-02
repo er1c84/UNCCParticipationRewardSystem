@@ -11,35 +11,15 @@ Create a campus achievement system to motivate students to participate in on-cam
 
 The Campus Achievement System will help students track participation throughout the campus. It will help campus organizations record or verify student participation and manage activities that count towards achievements. Activities or achievements can be assigned a point value that is rewarded to students for completing/attending said events. Points can be redeemed for campus-related rewards. 
 
-## Dependencies: run each command in RiderProjects\GroupOneProject\GroupOneProject\GroupOneProject>
-
-dotnet add package MailKit --version 5.0.0
-
-dotnet add package Microsoft.Extensions.Configuration
-
-dotnet add package Microsoft.Extensions.Configuration.Json
-
-dotnet restore
-
-dotnet build
-
 ## Run the dashboard locally
 
-From the folder containing the solution, start the .NET 8 API.
+On Windows or macOS, start with Node.js and npm plus the .NET 8 SDK. See [requirements.txt](requirements.txt) for supported versions. From the folder containing `GroupOneProject.sln`, run:
 
 ```sh
-dotnet run --project GroupOneProject/GroupOneProject.csproj -- --urls http://127.0.0.1:5000
+node start.mjs
 ```
 
-Open a second terminal at the solution folder and start the React frontend.
-
-```sh
-cd GroupOneProject/Frontend/frontend
-npm ci
-npm run dev
-```
-
-Open the local address printed by Vite. It forwards requests to the API on port 5000. To use another API address, set `CAMPUS_API_URL` before starting Vite.
+The launcher restores the backend and frontend packages, starts the API, and then starts the dashboard. Open the **Local** address printed by Vite. Keep the terminal open while using the app. Press **Ctrl+C** to stop both servers.
 
 | Demo account | Available actions |
 | --- | --- |

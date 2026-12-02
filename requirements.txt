@@ -1,0 +1,11 @@
+Local development prerequisites for Windows and macOS
+
+- Node.js with npm: 20.19 or later in the 20.x series, 22.13 or later in
+  the 22.x series, or 24 and later.
+- .NET 8 SDK (includes the ASP.NET Core 8 runtime). A newer SDK also works
+  if the ASP.NET Core 8 runtime is installed.
+
+From the folder containing GroupOneProject.sln, run: node start.mjs
+
+The launcher restores NuGet packages from GroupOneProject/GroupOneProject.csproj
+and installs npm packages from GroupOneProject/Frontend/frontend/package-lock.json.
