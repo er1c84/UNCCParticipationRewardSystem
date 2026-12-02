@@ -1,13 +1,20 @@
 import { useState } from 'react'
 import { ArrowLeft, CalendarDays, Check, CheckCheck, ChevronRight, Clock, ClipboardCheck, Layers, MapPin, Plus, ShieldCheck, Trash2, Users } from 'lucide-react'
 import { api } from './api'
-import { dateTime, field } from './format'
-import { Empty, FormDialog } from './ui'
+import { dateTimeRange, field } from './format'
+import { Empty, EventSchedule, FormDialog } from './ui'
 import type { Account, Activity, CampusEvent, RunAction } from './types'
 import type { Student } from './types/Student'
 
 type Dialog = { kind: 'createActivity' | 'removeEvent' }
   | { kind: 'attendance' | 'removeActivity'; activity: Activity }
+
+function activitySchedule(activity: Activity, event: CampusEvent) {
+  const { startTime, endTime } = activity
+  if (!startTime || !endTime) return null
+  if (Date.parse(startTime) === Date.parse(event.startTime) && Date.parse(endTime) === Date.parse(event.endTime)) return null
+  return dateTimeRange(startTime, endTime)
+}
 
 export default function EventDetails({ event, account, students, run, busy }: {
   event: CampusEvent; account: Account; students: Student[]; run: RunAction; busy: boolean
@@ -21,7 +28,8 @@ export default function EventDetails({ event, account, students, run, busy }: {
     <a className="text-link back" href="#/events"><ArrowLeft size={16} /> All events</a>
     <section className="panel detail-head">
       <span className="big-icon"><CalendarDays size={28} /></span><div className="grow"><h2>{event.eventName}</h2>
-        <div className="meta"><span><Users size={15} />{event.registrationCount} registered</span>
+        <div className="meta"><EventSchedule event={event} />
+          <span><Users size={15} />{event.registrationCount} registered</span>
           <span><Layers size={15} />{event.activities.length} {event.activities.length === 1 ? 'activity' : 'activities'}</span></div></div>
       {!organizer && (event.registered ? <span className="registered"><Check size={15} /> Registered</span>
         : <button className="button primary" disabled={busy} onClick={() => { void run(() => api(path + '/registrations', 'POST'),
@@ -32,22 +40,26 @@ export default function EventDetails({ event, account, students, run, busy }: {
     <section className="panel"><div className="panel-heading"><h2><Layers size={19} />Event activities</h2>
       {organizer && <button className="button primary small" onClick={() => setDialog({ kind: 'createActivity' })}><Plus size={16} /> Add activity</button>}</div>
       {event.activities.length === 0 ? <Empty icon={Layers} title="No activities yet" /> :
-        <div className="activity-list">{event.activities.map(activity => <article className="activity-card" key={activity.activityId}>
-          <div className="item-heading"><h3>{activity.name}</h3><span className="points">{activity.pointValue} pts</span></div>
-          <p>{activity.description}</p>
-          {(activity.locationInVenue || activity.startTime) && <div className="meta">
-            {activity.locationInVenue && <span><MapPin size={15} />{activity.locationInVenue}</span>}
-            {activity.startTime && activity.endTime && <span><Clock size={15} />{dateTime(activity.startTime)} – {dateTime(activity.endTime)}</span>}</div>}
-          {activity.rules.length > 0 && <div className="activity-chips">
-            {activity.rules.includes('NoDuplicateActivityRule') && <span className="chip"><ShieldCheck size={13} /> One completion per student</span>}
-            {activity.rules.includes('ActivityExpirationRule') && <span className="chip"><Clock size={13} /> Ends at closing time</span>}
-          </div>}
-          {organizer && <div className="row-actions">
-            <button className="button subtle small" onClick={() => setDialog({ kind: 'attendance', activity })}><ClipboardCheck size={15} /> Record attendance</button>
-            <button className="icon-button destructive" aria-label={'Remove ' + activity.name} title="Remove activity"
-              onClick={() => setDialog({ kind: 'removeActivity', activity })}><Trash2 size={16} /></button>
-          </div>}
-        </article>)}</div>}
+        <div className="activity-list">{event.activities.map(activity => {
+          const schedule = activitySchedule(activity, event)
+          return <article className="activity-card" key={activity.activityId}>
+            <div className="item-heading"><h3>{activity.name}</h3><span className="points">{activity.pointValue} pts</span></div>
+            <p>{activity.description}</p>
+            {(activity.locationInVenue || schedule) && <div className="meta">
+              {activity.locationInVenue && <span><MapPin size={15} />{activity.locationInVenue}</span>}
+              {schedule && <span><Clock size={15} />{schedule}</span>}
+            </div>}
+            {activity.rules.length > 0 && <div className="activity-chips">
+              {activity.rules.includes('NoDuplicateActivityRule') && <span className="chip"><ShieldCheck size={13} /> One completion per student</span>}
+              {activity.rules.includes('ActivityExpirationRule') && <span className="chip"><Clock size={13} /> Ends at closing time</span>}
+            </div>}
+            {organizer && <div className="row-actions">
+              <button className="button subtle small" onClick={() => setDialog({ kind: 'attendance', activity })}><ClipboardCheck size={15} /> Record attendance</button>
+              <button className="icon-button destructive" aria-label={'Remove ' + activity.name} title="Remove activity"
+                onClick={() => setDialog({ kind: 'removeActivity', activity })}><Trash2 size={16} /></button>
+            </div>}
+          </article>
+        })}</div>}
     </section>
     {organizer && <section className="panel"><div className="panel-heading"><h2><Users size={19} />Registered students</h2>
       <span className="count-label">{roster.length} registered</span></div>

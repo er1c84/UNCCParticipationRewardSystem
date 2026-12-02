@@ -1,4 +1,6 @@
 import { execFileSync, execSync, spawn } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { realpathSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -9,6 +11,28 @@ const frontend = join(backend, 'Frontend', 'frontend')
 const project = 'GroupOneProject.csproj'
 const services = new Set()
 let stopping = false
+
+async function lockWindowsCheckout() {
+  if (process.platform !== 'win32') return
+
+  // npm ci replaces node_modules, including native files a running Vite process has open.
+  const checkout = realpathSync.native(backend).toLowerCase()
+  const key = createHash('sha256').update(checkout).digest('hex')
+  const lock = createServer(socket => socket.destroy())
+  try {
+    await new Promise((resolve, reject) => {
+      lock.once('error', reject)
+      lock.listen('\\\\.\\pipe\\campus-rewards-' + key, resolve)
+    })
+  } catch (error) {
+    if (error.code === 'EADDRINUSE') {
+      throw new Error('Campus Rewards is already starting or running from this folder. Use the original terminal, or press Ctrl+C there before restarting.')
+    }
+    throw error
+  }
+  // Windows releases the pipe on exit. The lock itself should not keep the launcher alive.
+  lock.unref()
+}
 
 function checkTools() {
   const [major, minor] = process.versions.node.split('.').map(Number)
@@ -67,6 +91,7 @@ function launch(name, command, args, cwd, env) {
 }
 
 async function start() {
+  await lockWindowsCheckout()
   checkTools()
   const install = { cwd: backend, stdio: 'inherit', windowsHide: true }
   console.log('Restoring backend packages…')

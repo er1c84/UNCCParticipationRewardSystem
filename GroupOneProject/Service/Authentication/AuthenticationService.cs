@@ -7,16 +7,28 @@ public class AuthenticationService : IAuthenticationService
 {
     private readonly IStudentService _studentService;
     private readonly IOrgMemberService _orgMemberService;
+    private readonly IOrganizationService _organizations;
 
     public AuthenticationService(
         IStudentService studentService,
-        IOrgMemberService orgMemberService)
+        IOrgMemberService orgMemberService,
+        IOrganizationService organizations)
     {
         _studentService = studentService;
         _orgMemberService = orgMemberService;
+        _organizations = organizations;
     }
 
-    public LoginResponse? Authenticate(string email)
+    public LoginResponse? Authenticate(string email, string? password)
+    {
+        var account = FindAccount(email);
+        if (account is not { IsOrganizationAdmin: true }) return account;
+
+        var admin = _orgMemberService.FindOrgMember(Guid.Parse(account.UserId));
+        return admin.ValidatePassword(password) ? account : null;
+    }
+
+    public LoginResponse? FindAccount(string email)
     {
         if (string.IsNullOrWhiteSpace(email))
         {
@@ -52,7 +64,8 @@ public class AuthenticationService : IAuthenticationService
                 orgMember.Email,
                 "OrgMember",
                 orgMember.OrganizationId,
-                orgMember.IsOrganizationAdmin
+                orgMember.IsOrganizationAdmin,
+                _organizations.FindOrganization(orgMember.OrganizationId).Name
             );
         }
 

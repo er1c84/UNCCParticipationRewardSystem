@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
-import { GraduationCap, LoaderCircle, X } from 'lucide-react'
+import { Building2, Clock, GraduationCap, LoaderCircle, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { errorText } from './api'
+import { dateTimeRange } from './format'
+import type { CampusEvent } from './types'
 
 export function Brand() {
   return <div className="brand">
@@ -18,6 +20,13 @@ export function Empty({ icon: Icon, title, children }: { icon: LucideIcon; title
 
 export function Loading() {
   return <p className="loading" role="status"><LoaderCircle size={18} className="spin" /> Loading…</p>
+}
+
+export function EventSchedule({ event }: { event: CampusEvent }) {
+  return <>
+    {event.organizationNames.length > 0 && <span><Building2 size={15} />{event.organizationNames.join(', ')}</span>}
+    <span><Clock size={15} />{dateTimeRange(event.startTime, event.endTime)}</span>
+  </>
 }
 
 export function FormDialog({ title, submitLabel, close, submit, children, danger = false }: {

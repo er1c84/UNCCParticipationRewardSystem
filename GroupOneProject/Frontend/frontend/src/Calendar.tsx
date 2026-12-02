@@ -5,6 +5,7 @@ import {
     ChevronLeft,
     ChevronRight,
 } from 'lucide-react'
+import { dateTimeRange } from './format'
 import type { CampusEvent } from './types'
 
 function dateKey(date: Date) {
@@ -46,10 +47,8 @@ export default function Calendar({ events }: { events: CampusEvent[] }) {
         const key = dateKey(date)
 
         return events.filter(event => {
-            if (!event.startTime || !event.endTime) return false
-
-            const start = event.startTime.slice(0, 10)
-            const end = event.endTime.slice(0, 10)
+            const start = dateKey(new Date(event.startTime))
+            const end = dateKey(new Date(event.endTime))
 
             return key >= start && key <= end
         })
@@ -114,16 +113,19 @@ export default function Calendar({ events }: { events: CampusEvent[] }) {
               </span>
 
                             <div className="calendar-day-events">
-                                {dayEvents.slice(0, 3).map((event, index) => (
-                                    <a
+                                {dayEvents.slice(0, 3).map((event, index) => {
+                                    const label = [event.eventName, event.organizationNames.join(', '),
+                                        dateTimeRange(event.startTime, event.endTime)].filter(Boolean).join(' · ')
+                                    return <a
                                         key={event.eventId}
                                         className={`calendar-event event-color-${index % 4}`}
                                         href={`#/events/${event.eventId}`}
-                                        title={event.eventName}
+                                        title={label}
+                                        aria-label={label}
                                     >
                                         {event.eventName}
                                     </a>
-                                ))}
+                                })}
 
                                 {dayEvents.length > 3 && (
                                     <span className="calendar-more">

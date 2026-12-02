@@ -21,10 +21,10 @@ node start.mjs
 
 The launcher restores the backend and frontend packages, starts the API, and then starts the dashboard. Open the **Local** address printed by Vite. Keep the terminal open while using the app. Press **Ctrl+C** to stop both servers.
 
-| Demo account | Available actions |
+| Account email | Available actions |
 | --- | --- |
 | `john@example.com` or `jane@example.com` | Register for events, view earned points and activity history, and claim rewards. New students can register with a university email. |
-| `volunteers-admin@example.com` | Manage the organization's events and activities, record attendance, and manage the shared reward catalog as the demo organization admin. |
+| `volunteers-admin@example.com` | Manage the organization's events and activities, record attendance, and manage the shared reward catalog as the UNCC Volunteers admin. |
 | `career-member@example.com` | Manage activities and record attendance for the second organization's events. |
 
-Accounts use the existing email-only demo sign-in. Data and sessions reset when the API restarts. The shared reward catalog starts empty. To demonstrate a claim, Alex can add a reward and record an activity for the student. Claims deduct points and stock after the configured mail server accepts the confirmation. Supply the existing `Email` settings (Host, Port, Sender, Username, Password) through local configuration or .NET user secrets for live delivery.
+Students and regular organization members can sign in with their email. Organization admins use their email and password. Data and sessions reset when the API restarts. The shared reward catalog starts empty. To demonstrate a claim, Alex can add a reward and record an activity for the student. Claims deduct points and stock after the configured mail server accepts the confirmation. Supply the existing `Email` settings (Host, Port, Sender, Username, Password) through local configuration or .NET user secrets for live delivery.

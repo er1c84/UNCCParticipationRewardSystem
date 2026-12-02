@@ -12,6 +12,7 @@ public class Program
 {
     public static void Main(string[] args)
     {
+        var startedAt = DateTime.Now;
         var builder = WebApplication.CreateBuilder(args);
         builder.Services.AddControllers(options => options.Filters.Add(new InMemoryRequestFilter()));
 
@@ -38,13 +39,15 @@ public class Program
             policy => policy.RequireRole("OrgMember").RequireClaim(CampusController.AdminPolicy, "true")));
 
         builder.Services.AddSingleton<IStudentService, StudentService>();
+        builder.Services.AddSingleton<IOrganizationService, OrganizationService>();
         builder.Services.AddSingleton<IOrgMemberService, OrgMemberService>();
         builder.Services.AddSingleton<IAuthenticationService, AuthenticationService>();
         builder.Services.AddSingleton<StudentRegistrationService>();
         builder.Services.AddSingleton<ParticipationRecordService>();
         builder.Services.AddSingleton<IParticipationService>(p => p.GetRequiredService<ParticipationRecordService>());
         builder.Services.AddSingleton<IStudentDashboardService>(p => p.GetRequiredService<ParticipationRecordService>());
-        builder.Services.AddSingleton<EventService>();
+        builder.Services.AddSingleton(services =>
+            new EventService(services.GetRequiredService<IParticipationService>(), startedAt));
         builder.Services.AddSingleton<IEventManager>(p => p.GetRequiredService<EventService>());
         builder.Services.AddSingleton<IActivityManager>(p => p.GetRequiredService<EventService>());
         builder.Services.AddSingleton<RecordParticipation>();

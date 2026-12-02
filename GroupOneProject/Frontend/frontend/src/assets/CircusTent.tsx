@@ -1,12 +1,14 @@
-﻿import type { LucideIcon, LucideProps } from 'lucide-react'
+﻿import { forwardRef } from 'react'
+import type { LucideProps } from 'lucide-react'
 
-const CircusTent: LucideIcon = ({
-                                    size = 24,
-                                    color = 'currentColor',
-                                    strokeWidth = 2,
-                                    ...props
-                                }) => (
-    <svg
+const CircusTent = forwardRef<SVGSVGElement, LucideProps>(function CircusTent({
+    size = 24,
+    color = 'currentColor',
+    strokeWidth = 2,
+    ...props
+}, ref) {
+    return <svg
+        ref={ref}
         width={size}
         height={size}
         viewBox="0 0 24 24"
@@ -24,6 +26,6 @@ const CircusTent: LucideIcon = ({
         <path d="M12 4V2" />
         <path d="M12 2L15 3.5L12 5" />
     </svg>
-)
+})
 
 export default CircusTent

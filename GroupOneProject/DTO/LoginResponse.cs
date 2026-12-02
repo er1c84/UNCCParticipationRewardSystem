@@ -6,5 +6,6 @@ public record LoginResponse(
     string Email,
     string Role,
     Guid? OrganizationId,
-    bool IsOrganizationAdmin = false
+    bool IsOrganizationAdmin = false,
+    string? OrganizationName = null
 );

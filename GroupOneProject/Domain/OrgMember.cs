@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Identity;
+
 namespace GroupOneProject.Domain;
 
 /// <summary>
@@ -14,7 +16,8 @@ public class OrgMember
     public string Email { get; }
     public bool IsOrganizationAdmin { get; }
 
-    private readonly string _password;
+    private static readonly PasswordHasher<OrgMember> PasswordHasher = new();
+    private readonly string? _passwordHash;
 
     /// <summary>
     /// Creates a new organization member.
@@ -33,6 +36,28 @@ public class OrgMember
     /// </exception>
     public OrgMember(Guid orgMemberId, Guid organizationId, string name, string email, string password,
         bool isOrganizationAdmin = false)
+        : this(orgMemberId, organizationId, name, email, isOrganizationAdmin)
+    {
+        if (string.IsNullOrWhiteSpace(password))
+        {
+            throw new ArgumentNullException(nameof(password));
+        }
+
+        _passwordHash = PasswordHasher.HashPassword(this, password);
+    }
+
+    /// <summary>Creates a member for the email-only demo sign-in.</summary>
+    public OrgMember(Guid orgMemberId, Guid organizationId, string name, string email)
+        : this(orgMemberId, organizationId, name, email, false)
+    {
+    }
+
+    internal static OrgMember RestoreAdmin(Guid orgMemberId, Guid organizationId, string name, string email,
+        string passwordHash) =>
+        new(orgMemberId, organizationId, name, email, isOrganizationAdmin: true, passwordHash: passwordHash);
+
+    private OrgMember(Guid orgMemberId, Guid organizationId, string name, string email,
+        bool isOrganizationAdmin, string? passwordHash = null)
     {
         if (orgMemberId == Guid.Empty)
         {
@@ -53,17 +78,13 @@ public class OrgMember
         {
             throw new ArgumentNullException(nameof(email));
         }
-        if (string.IsNullOrWhiteSpace(password))
-        {
-            throw new ArgumentNullException(nameof(password));
-        }
         
         OrgMemberId = orgMemberId;
         OrganizationId = organizationId;
         Name = name;
         Email = email;
         IsOrganizationAdmin = isOrganizationAdmin;
-        _password = password;
+        _passwordHash = passwordHash;
     }
     
     /// <summary>
@@ -71,8 +92,9 @@ public class OrgMember
     /// </summary>
     /// <param name="password">The password to validate.</param>
     /// <returns>Password verification result.</returns>
-    public Boolean ValidatePassword(string password)
+    public bool ValidatePassword(string? password)
     {
-        return password == _password;
+        return _passwordHash is not null && !string.IsNullOrEmpty(password)
+            && PasswordHasher.VerifyHashedPassword(this, _passwordHash, password) != PasswordVerificationResult.Failed;
     }
 }

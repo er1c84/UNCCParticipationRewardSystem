@@ -4,5 +4,6 @@ namespace GroupOneProject.Contracts;
 
 public interface IAuthenticationService
 {
-    LoginResponse? Authenticate(string email);
+    LoginResponse? FindAccount(string email);
+    LoginResponse? Authenticate(string email, string? password);
 }
