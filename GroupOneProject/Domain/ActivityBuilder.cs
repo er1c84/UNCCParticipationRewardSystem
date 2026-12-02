@@ -9,8 +9,8 @@ public class ActivityBuilder : IActivityBuilder
     private string _name;
     private string _description;
     private int _pointValue = 10;
-    private DateTime _startTime;
-    private DateTime _endTime;
+    private DateTime? _startTime;
+    private DateTime? _endTime;
     private string? _locationInVenue;
     private readonly List<IParticipationRule> _rules = new();
 

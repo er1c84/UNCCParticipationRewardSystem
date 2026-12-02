@@ -15,9 +15,9 @@ public class AuthenticationController(CampusAuthentication authentication) : Con
     [HttpPost("login")]
     public async Task<IActionResult> Login(LoginRequest request)
     {
-        var account = authentication.Authenticate(request.Email);
+        var account = authentication.Authenticate(request.Email, request.Password);
         if (account is null)
-            return Unauthorized(new { message = "No account was found with that email address." });
+            return Unauthorized(new { message = "Email or password is incorrect." });
 
         var claims = new List<Claim>
         {
@@ -40,7 +40,7 @@ public class AuthenticationController(CampusAuthentication authentication) : Con
     [HttpGet("me")]
     public IActionResult CurrentUser()
     {
-        var account = authentication.Authenticate(User.FindFirstValue(ClaimTypes.Email)!);
+        var account = authentication.FindAccount(User.FindFirstValue(ClaimTypes.Email)!);
         return account is null ? Unauthorized() : Ok(account);
     }
 

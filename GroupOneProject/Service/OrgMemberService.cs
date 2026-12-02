@@ -14,21 +14,43 @@ public class OrgMemberService : IOrgMemberService
     {
         _organizationMembers = new List<OrgMember>
         {
-            new OrgMember(
+            OrgMember.RestoreAdmin(
                 Guid.Parse("11111111-1111-1111-1111-111111111111"),
-                Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                OrganizationService.VolunteersId,
                 "Alex Johnson",
                 "volunteers-admin@example.com",
-                "password",
-                isOrganizationAdmin: true
+                "[redacted-password-verifier]"
             ),
 
             new OrgMember(
                 Guid.Parse("22222222-2222-2222-2222-222222222222"),
-                Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                OrganizationService.CareerDevelopmentId,
                 "Sarah Williams",
-                "career-member@example.com",
-                "password"
+                "career-member@example.com"
+            ),
+
+            OrgMember.RestoreAdmin(
+                Guid.Parse("33333333-3333-3333-3333-333333333333"),
+                OrganizationService.CareerDevelopmentId,
+                "Career Development Admin",
+                "career.admin@example.com",
+                "[redacted-password-verifier]"
+            ),
+
+            OrgMember.RestoreAdmin(
+                Guid.Parse("44444444-4444-4444-4444-444444444444"),
+                OrganizationService.ChessClubId,
+                "Chess Club Admin",
+                "checkmate@example.com",
+                "[redacted-password-verifier]"
+            ),
+
+            OrgMember.RestoreAdmin(
+                Guid.Parse("55555555-5555-5555-5555-555555555555"),
+                OrganizationService.CodeEightId,
+                "Code Eight Admin",
+                "programming@example.com",
+                "[redacted-password-verifier]"
             )
         };
     }

@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { Activity, ArrowLeft, CalendarDays, CircleAlert, CircleCheck, Gift, LayoutDashboard, LogOut, Menu, Ticket, X } from 'lucide-react'
+import { Activity, ArrowLeft, Building2, CalendarDays, CircleAlert, CircleCheck, Gift, LayoutDashboard, LogOut, Menu, Ticket, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { api, ApiError, errorText, loadWorkspace } from './api'
 import Auth from './Auth'
 import EventDetails from './EventDetails'
 import EventList from './EventList'
+import Organizations from './Organizations'
 import { History, Overview } from './Overview'
 import Rewards from './Rewards'
 import { Brand, Empty, Loading } from './ui'
@@ -31,19 +32,21 @@ function Workspace({ account, endSession }: { account: Account; endSession: () =
   const hash = useSyncExternalStore(subscribeHash, currentHash)
   const [, pageName, eventId] = hash.split('/')
   const student = account.role === 'Student'
-  const role = student ? 'Student' : account.isOrganizationAdmin ? 'Organization admin' : 'Organization member'
+  const organization = account.organizationName ?? 'Organization'
+  const role = student ? 'Student' : organization + (account.isOrganizationAdmin ? ' · Admin' : ' · Member')
 
   const nav: [Page, string, LucideIcon][] = [
     ['dashboard', 'Dashboard', LayoutDashboard],
     ['calendar', 'Calendar', CalendarDays],
-    ['events', student ? 'Browse events' : 'Organization events', CircusTent],
+    ['events', student ? 'Browse events' : organization + ' events', CircusTent],
+    ['organizations', 'Organizations', Building2],
     ...(student ? [['registrations', 'My registrations', Ticket], ['history', 'Activity history', Activity]] as [Page, string, LucideIcon][] : []),
     ['rewards', 'Rewards', Gift],
   ]
   
   
   const page = nav.find(([id]) => id === pageName)?.[0] ?? 'dashboard'
-  const heading = page === 'dashboard' ? (student ? 'Student dashboard' : 'Organization dashboard')
+  const heading = page === 'dashboard' ? (student ? 'Student dashboard' : organization + ' dashboard')
     : page === 'events' && eventId ? 'Event details' : nav.find(([id]) => id === page)![1]
 
   const refresh = useCallback((signal?: AbortSignal) => {
@@ -98,7 +101,7 @@ function Workspace({ account, endSession }: { account: Account; endSession: () =
           href={'#/' + id} onClick={() => { setMenuOpen(false); setNotice(null) }}><Icon size={19} />{label}</a>)}
       </nav>
       <div className="account-block"><span className="avatar">{initials(account.name)}</span>
-        <div className="account-text"><strong>{account.name}</strong><small>{role}</small></div>
+        <div className="account-text"><strong>{account.name}</strong><small title={role}>{role}</small></div>
         <button type="button" className="icon-button" aria-label="Sign out" title="Sign out" disabled={busy} onClick={logout}><LogOut size={18} /></button></div>
     </aside>
     <div className="workspace">
@@ -110,7 +113,8 @@ function Workspace({ account, endSession }: { account: Account; endSession: () =
         {notice && <div className={'notice ' + (notice.error ? 'error' : '')} role={notice.error ? 'alert' : 'status'}>
           {notice.error ? <CircleAlert size={18} /> : <CircleCheck size={18} />}<span>{notice.text}</span>
           <button className="icon-button" aria-label="Dismiss message" onClick={() => setNotice(null)}><X size={15} /></button></div>}
-        {loadError ? <div className="panel"><Empty icon={CircleAlert} title="Unable to load the dashboard"><p>{loadError}</p>
+        {page === 'organizations' ? <Organizations endSession={endSession} />
+          : loadError ? <div className="panel"><Empty icon={CircleAlert} title="Unable to load the dashboard"><p>{loadError}</p>
             <button className="button subtle" onClick={() => void refresh()}>Try again</button></Empty></div>
           : !data ? <Loading /> : <>
             {page === 'dashboard' && <Overview data={data} account={account} run={run} busy={busy} />}

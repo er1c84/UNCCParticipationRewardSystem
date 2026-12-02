@@ -15,7 +15,7 @@ public class StudentsController(IStudentService students, IAuthenticationService
     [HttpPost("register")]
     public IActionResult Register(StudentRegistrationRequest request)
     {
-        if (accounts.Authenticate(request.Email)?.Role == "OrgMember")
+        if (accounts.FindAccount(request.Email)?.Role == "OrgMember")
             return Conflict(new { message = "An account with this email already exists." });
 
         var student = registration.Register(request);

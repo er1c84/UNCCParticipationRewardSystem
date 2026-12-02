@@ -10,7 +10,8 @@ namespace GroupOneProject.Controllers;
 [Authorize]
 [Route("api/[controller]")]
 public class EventsController(IEventManager events, IActivityManager activities,
-    IParticipationService records, IStudentService students, RecordParticipation participation) : CampusController
+    IParticipationService records, IStudentService students, RecordParticipation participation,
+    IOrganizationService organizations) : CampusController
 {
     [HttpGet]
     public IActionResult List()
@@ -18,6 +19,7 @@ public class EventsController(IEventManager events, IActivityManager activities,
         var organizer = User.IsInRole("OrgMember");
         var studentId = organizer ? (int?)null : CurrentStudentId;
         var checkIns = organizer ? records.GetAll().ToLookup(r => r.EventId) : null;
+        var hostNames = organizations.GetAllOrganizations().ToDictionary(org => org.OrganizationId, org => org.Name);
         var list = events.GetAllEvents()
             .Where(e => !organizer || e.OrganizationIds.Contains(CurrentOrganizationId))
             .Select(e =>
@@ -26,7 +28,8 @@ public class EventsController(IEventManager events, IActivityManager activities,
                 return new
                 {
                     e.EventId, e.EventName,
-                    e.StartTime, e.EndTime,
+                    organizationNames = e.OrganizationIds.Where(hostNames.ContainsKey).Select(id => hostNames[id]).ToArray(),
+                    startTime = e.StartTime.ToUniversalTime(), endTime = e.EndTime.ToUniversalTime(),
                     registrationCount = roster.Count,
                     registered = studentId.HasValue && roster.Contains(studentId.Value),
                     registeredStudentIds = organizer ? roster.ToArray() : null,
@@ -55,7 +58,12 @@ public class EventsController(IEventManager events, IActivityManager activities,
     [HttpPost]
     public IActionResult Create(EventRequest input)
     {
-        var ev = new Event(Guid.NewGuid(), input.Name.Trim(), [CurrentOrganizationId],  input.StartTime, input.EndTime);
+        if (input.StartTime is not DateTimeOffset start || input.EndTime is not DateTimeOffset end)
+            return BadRequest(new { message = "Enter both a start and an end time." });
+        if (end <= start)
+            return BadRequest(new { message = "End time must be after start time." });
+
+        var ev = new Event(Guid.NewGuid(), input.Name.Trim(), [CurrentOrganizationId], start.LocalDateTime, end.LocalDateTime);
         events.AddEvent(ev);
         return Ok(new { ev.EventId, ev.EventName });
     }
@@ -120,8 +128,8 @@ public class EventsController(IEventManager events, IActivityManager activities,
 
 public record EventRequest(
     string Name,
-    DateTime StartTime,
-    DateTime EndTime
+    DateTimeOffset? StartTime,
+    DateTimeOffset? EndTime
 );
 public record ActivityRequest(string Name, string Description, int? PointValue, string? Location,
     DateTimeOffset? StartTime, DateTimeOffset? EndTime, bool PreventDuplicates, bool CheckExpiration);

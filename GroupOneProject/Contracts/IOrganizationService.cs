@@ -5,7 +5,7 @@ namespace GroupOneProject.Contracts;
 /// <summary>
 /// Facilitates CRUD operations on a collection of Organization objects
 /// </summary>
-interface IOrganizationService
+public interface IOrganizationService
 {
     /// <summary>
     /// Adds an organization object to the list of organizations

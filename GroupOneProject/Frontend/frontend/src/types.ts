@@ -6,6 +6,7 @@ export interface Account {
   email: string
   role: 'Student' | 'OrgMember'
   organizationId: string | null
+  organizationName: string | null
   isOrganizationAdmin: boolean
 }
 
@@ -23,13 +24,20 @@ export interface Activity {
 export interface CampusEvent {
   eventId: string
   eventName: string
-  startTime: string | null
-  endTime: string | null
+  organizationNames: string[]
+  startTime: string
+  endTime: string
   registrationCount: number
   registered: boolean
   registeredStudentIds: number[] | null
   checkInCount: number | null
   activities: Activity[]
+}
+
+export interface OrganizationDirectoryEntry {
+  organizationId: string
+  name: string
+  eventNames: string[]
 }
 
 export interface Reward {
@@ -66,6 +74,7 @@ export type Page =
     | 'dashboard'
     | 'calendar'
     | 'events'
+    | 'organizations'
     | 'registrations'
     | 'history'
     | 'rewards'
