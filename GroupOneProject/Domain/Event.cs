@@ -72,7 +72,7 @@ public class Event : IEventSignup
         EndTime = endTime;
 
         _activities = new ActivityRepository();
-        _activities.AddActivity(new Activity(Guid.NewGuid(), "Attend", "Attend the event"));
+        _activities.AddActivity(new ActivityBuilder(Guid.NewGuid(), "Attend", "Attend the event").Build());
     }
 
     /// <summary>
