@@ -22,10 +22,11 @@ public class AuthenticationService : IAuthenticationService
     public LoginResponse? Authenticate(string email, string? password)
     {
         var account = FindAccount(email);
-        if (account is not { IsOrganizationAdmin: true }) return account;
+        if (account is null) return null;
+        if (account.Role.Equals("Student")) return account;
 
-        var admin = _orgMemberService.FindOrgMember(Guid.Parse(account.UserId));
-        return admin.ValidatePassword(password) ? account : null;
+        var orgMember = _orgMemberService.FindOrgMember(Guid.Parse(account.UserId));
+        return orgMember.ValidatePassword(password) ? account : null;
     }
 
     public LoginResponse? FindAccount(string email)
