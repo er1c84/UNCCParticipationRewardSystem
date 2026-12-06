@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { ArrowRight, ChevronDown, LockKeyhole, Mail } from 'lucide-react'
 import { api, errorText } from './api'
@@ -6,7 +6,14 @@ import { field } from './format'
 import { Brand } from './ui'
 import type { Account } from './types'
 
-const demoStudentEmail = 'john@example.com'
+const demoAdmins = [
+  { name: 'UNCC Volunteers', email: 'volunteers-admin@example.com', id: 'VOLUNTEERS' },
+  { name: 'Career Development', email: 'career.admin@example.com', id: 'CAREER_DEVELOPMENT' },
+  { name: 'Chess Club', email: 'checkmate@example.com', id: 'CHESS_CLUB' },
+  { name: 'Code Eight', email: 'programming@example.com', id: 'CODE_EIGHT' },
+] as const
+
+declare const __CAMPUS_DEMO_ADMIN_PASSWORDS__: Partial<Record<string, string>>
 
 export default function Auth({ onLogin }: { onLogin: (account: Account) => void }) {
   const [register, setRegister] = useState(false)
@@ -16,6 +23,13 @@ export default function Auth({ onLogin }: { onLogin: (account: Account) => void 
   const [error, setError] = useState('')
   const organizationRegistration = register && accountType === 'OrgMember'
   const studentRegistration = register && accountType === 'Student'
+  const passwordInput = useRef<HTMLInputElement>(null)
+
+  function selectDemoAccount(email: string, password = '') {
+    setEmail(email)
+    if (passwordInput.current) passwordInput.current.value = password
+    setError('')
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -86,7 +100,7 @@ export default function Auth({ onLogin }: { onLogin: (account: Account) => void 
           </label>
           {!studentRegistration && <label key={organizationRegistration ? 'new-password' : 'current-password'}>Password
             <span className="input-icon"><LockKeyhole size={17} aria-hidden="true" />
-              <input name="password" type="password"
+              <input ref={passwordInput} name="password" type="password"
                 autoComplete={organizationRegistration ? 'new-password' : 'current-password'}
                 required={organizationRegistration} minLength={organizationRegistration ? 8 : undefined} maxLength={128} />
             </span>
@@ -95,9 +109,19 @@ export default function Auth({ onLogin }: { onLogin: (account: Account) => void 
           <button className="button primary full" disabled={busy}>{busy ? 'Please wait…' : register ? 'Create account' : 'Sign in'}<ArrowRight size={17} /></button>
         </form>
         {!register && <details className="demo-accounts"><summary>Demo accounts <ChevronDown size={15} /></summary>
-          <button type="button" disabled={busy} onClick={() => { setEmail(demoStudentEmail); setError('') }}>
-            <span>Student</span>{demoStudentEmail}
-          </button>
+          <fieldset>
+            <legend>Students</legend>
+            <button type="button" disabled={busy} onClick={() => selectDemoAccount('jane@example.com')}>
+              <span>Jane Doe</span>jane@example.com
+            </button>
+          </fieldset>
+          <fieldset>
+            <legend>Organization Admins</legend>
+            {demoAdmins.map(admin => <button key={admin.email} type="button" disabled={busy}
+              onClick={() => selectDemoAccount(admin.email, __CAMPUS_DEMO_ADMIN_PASSWORDS__['CAMPUS_DEMO_ADMIN_PASSWORD_' + admin.id])}>
+              <span>{admin.name}</span>{admin.email}
+            </button>)}
+          </fieldset>
         </details>}
       </div>
     </section>
