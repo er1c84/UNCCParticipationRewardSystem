@@ -13,7 +13,9 @@ The Campus Achievement System will help students track participation throughout 
 
 ## Run the dashboard locally
 
-On Windows or macOS, start with Node.js and npm plus the .NET 8 SDK. See [requirements.txt](requirements.txt) for supported versions. From the folder containing `GroupOneProject.sln`, run:
+On Windows or macOS, start with Node.js and npm plus the .NET 8 SDK. See [requirements.txt](requirements.txt) for supported versions. 
+
+From the folder containing `GroupOneProject.sln`, run:
 
 ```sh
 node start.mjs
