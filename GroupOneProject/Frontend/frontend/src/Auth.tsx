@@ -7,6 +7,7 @@ import { Brand } from './ui'
 import type { Account } from './types'
 
 const demoStudentEmail = 'john@example.com'
+const demoStudentEmail2 = 'jane@example.com'
 
 export default function Auth({ onLogin }: { onLogin: (account: Account) => void }) {
   const [register, setRegister] = useState(false)
@@ -97,6 +98,9 @@ export default function Auth({ onLogin }: { onLogin: (account: Account) => void 
         {!register && <details className="demo-accounts"><summary>Demo accounts <ChevronDown size={15} /></summary>
           <button type="button" disabled={busy} onClick={() => { setEmail(demoStudentEmail); setError('') }}>
             <span>Student</span>{demoStudentEmail}
+          </button>
+          <button type="button" disabled={busy} onClick={() => { setEmail(demoStudentEmail2); setError('') }}>
+            <span>Student</span>{demoStudentEmail2}
           </button>
         </details>}
       </div>
