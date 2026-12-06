@@ -17,9 +17,6 @@ public class RecordParticipation
         _eventManager = eventManager;
     }
 
-    public bool HandleRecordTransaction(Guid eventId, Guid activityId, int studentId) =>
-        Record(eventId, activityId, studentId).IsValid;
-
     public ParticipationRuleResult Record(Guid eventId, Guid activityId, int studentId)
     {
         var student = _studentService.FindStudent(studentId);
