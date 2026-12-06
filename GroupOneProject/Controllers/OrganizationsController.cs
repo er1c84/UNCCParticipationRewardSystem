@@ -46,23 +46,14 @@ public class OrganizationsController(IOrganizationService organizations, IOrgMem
         if (accounts.FindAccount(email) is not null)
             return Conflict(new { message = "An account with this email already exists." });
 
+       
         var name = request.OrganizationName.Trim();
-        if (organizations.GetAllOrganizations().Any(org => org.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
-            return Conflict(new { message = "An organization with this name already exists." });
-
-        var organization = new Organization(Guid.NewGuid(), name, email);
-        var admin = new OrgMember(Guid.NewGuid(), organization.OrganizationId, request.FullName.Trim(), email, request.Password,
-            isOrganizationAdmin: true);
-        organizations.AddOrganization(organization);
-        try
-        {
-            members.AddOrgMember(admin);
-        }
-        catch
-        {
-            organizations.RemoveOrganization(organization.OrganizationId);
-            throw;
-        }
+        var regOrg =  organizations.GetAllOrganizations().FirstOrDefault(
+            org => org.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+        if (regOrg is null) return Conflict(new { message = "No organization with this name exists." });
+        var member = new OrgMember(Guid.NewGuid(), regOrg.OrganizationId, request.FullName.Trim(), email, request.Password,
+            isOrganizationAdmin: false);
+        members.AddOrgMember(member);
 
         return StatusCode(StatusCodes.Status201Created);
     }

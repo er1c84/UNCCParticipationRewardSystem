@@ -123,7 +123,8 @@ public class Event : IEventSignup
 
         if (activity.StartTime != null)
         {
-            if (activity.StartTime < StartTime || activity.EndTime > EndTime) throw new ArgumentOutOfRangeException(nameof(activity));
+            if (activity.StartTime < StartTime || activity.EndTime > EndTime) throw new ArgumentOutOfRangeException(
+                nameof(activity), "Activity times must be within event times.");
         }
         else
         {
