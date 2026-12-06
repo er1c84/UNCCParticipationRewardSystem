@@ -12,7 +12,7 @@ public interface IOrganizationService
     /// </summary>
     /// <param name="organization">The organization object being added to the list</param>
     /// <exception cref="ArgumentNullException">Thrown when the given organization is null</exception>
-    /// <exception cref="ArgumentException">Thrown when the organization already exists in the collection</exception>
+    /// <exception cref="ArgumentException">Thrown when the organization name or id already exists in the collection</exception>
     void AddOrganization(Organization organization);
     
     /// <summary>

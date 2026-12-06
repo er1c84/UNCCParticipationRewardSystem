@@ -37,6 +37,11 @@ public class OrganizationService : IOrganizationService
                 throw new ArgumentException(
                     "An organization with this ID already exists.");
             }
+            if (string.Compare(org.Name, organization.Name, StringComparison.OrdinalIgnoreCase) == 0)
+            {
+                throw new ArgumentException(
+                    "An organization with this name already exists.");
+            }
         }
         
         _organizations.Add(organization);
