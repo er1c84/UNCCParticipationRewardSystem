@@ -11,6 +11,10 @@ Create a campus achievement system to motivate students to participate in on-cam
 
 The Campus Achievement System will help students track participation throughout the campus. It will help campus organizations record or verify student participation and manage activities that count towards achievements. Activities or achievements can be assigned a point value that is rewarded to students for completing/attending said events. Points can be redeemed for campus-related rewards. 
 
+## Documentation
+
+Documentation is in GroupOneProject/FinalDocumentation folder.
+
 ## Run the dashboard locally
 
 On Windows or macOS, start with Node.js and npm plus the .NET 8 SDK. See [requirements.txt](requirements.txt) for supported versions. 
