@@ -2,9 +2,13 @@
 
 A team course project built with ASP.NET Core and React. Students can browse campus events, sign up, and track activity and points. Organization admins can manage events, record attendance, and maintain the rewards catalog.
 
-## My contributions
+## Team credits
 
-I built and integrated the dashboard, implemented student registration using Chain of Responsibility and event signup with duplicate checks, and contributed to the calendar and organization directory. I also added a one-command launcher for the backend and frontend.
+Built as a team course project with:
+
+- [@RyanLake1](https://github.com/RyanLake1)
+- [@Aeternal-Co](https://github.com/Aeternal-Co)
+- [@ebarber8-uncc](https://github.com/ebarber8-uncc)
 
 ## Run locally
 
