@@ -10,49 +10,57 @@ public class OrgMemberService : IOrgMemberService
 {
     private readonly List<OrgMember> _organizationMembers;
 
-    public OrgMemberService()
+    public OrgMemberService(IConfiguration? configuration = null)
     {
-        _organizationMembers = new List<OrgMember>
+        _organizationMembers = new List<OrgMember>();
+        var password = configuration?["Demo:OrganizationPassword"];
+        if (string.IsNullOrWhiteSpace(password))
         {
-            OrgMember.RestoreAdmin(
+            return;
+        }
+
+        _organizationMembers.AddRange(
+        [
+            new OrgMember(
                 Guid.Parse("11111111-1111-1111-1111-111111111111"),
                 OrganizationService.VolunteersId,
-                "Alex Johnson",
+                "Volunteers Admin",
                 "volunteers-admin@example.com",
-                "[redacted-password-verifier]"
+                password,
+                isOrganizationAdmin: true
             ),
-
             new OrgMember(
                 Guid.Parse("22222222-2222-2222-2222-222222222222"),
                 OrganizationService.CareerDevelopmentId,
-                "Sarah Williams",
-                "career-member@example.com"
+                "Career Development Demo Member",
+                "career-member@example.com",
+                password
             ),
-
-            OrgMember.RestoreAdmin(
+            new OrgMember(
                 Guid.Parse("33333333-3333-3333-3333-333333333333"),
                 OrganizationService.CareerDevelopmentId,
                 "Career Development Admin",
                 "career.admin@example.com",
-                "[redacted-password-verifier]"
+                password,
+                isOrganizationAdmin: true
             ),
-
-            OrgMember.RestoreAdmin(
+            new OrgMember(
                 Guid.Parse("44444444-4444-4444-4444-444444444444"),
                 OrganizationService.ChessClubId,
                 "Chess Club Admin",
                 "checkmate@example.com",
-                "[redacted-password-verifier]"
+                password,
+                isOrganizationAdmin: true
             ),
-
-            OrgMember.RestoreAdmin(
+            new OrgMember(
                 Guid.Parse("55555555-5555-5555-5555-555555555555"),
                 OrganizationService.CodeEightId,
                 "Code Eight Admin",
                 "programming@example.com",
-                "[redacted-password-verifier]"
+                password,
+                isOrganizationAdmin: true
             )
-        };
+        ]);
     }
 
     public void AddOrgMember(OrgMember orgMember)

@@ -1,30 +1,42 @@
-﻿# Group One Project
+# Campus Participation and Rewards
 
-## Team Members
-- Contributor 1 - Contributor 1
-- er1c84 - er1c84
-- Contributor 2 - Contributor 2
-- Contributor 3 - Contributor 3
+A team course project built with ASP.NET Core and React. Students can browse campus events, sign up, and track activity and points. Organization admins can manage events, record attendance, and maintain the rewards catalog.
 
-## Problem Statement
-Create a campus achievement system to motivate students to participate in on-campus activities. 
+## My contributions
 
-The Campus Achievement System will help students track participation throughout the campus. It will help campus organizations record or verify student participation and manage activities that count towards achievements. Activities or achievements can be assigned a point value that is rewarded to students for completing/attending said events. Points can be redeemed for campus-related rewards. 
+I built and integrated the dashboard, implemented student registration using Chain of Responsibility and event signup with duplicate checks, and contributed to the calendar and organization directory. I also added a one-command launcher for the backend and frontend.
 
-## Documentation
+## Run locally
 
-Documentation is in GroupOneProject/FinalDocumentation folder.
+Install Node.js with npm and the .NET 8 SDK. [See requirements.txt](requirements.txt) for supported versions.
 
-## Run the dashboard locally
-
-On Windows or macOS, start with Node.js and npm plus the .NET 8 SDK. See [requirements.txt](requirements.txt) for supported versions. 
-
-From the folder containing `GroupOneProject.sln`, run:
+From the repository root, run:
 
 ```sh
 node start.mjs
 ```
 
-The launcher restores the backend and frontend packages, starts the API, and then starts the dashboard. Open the **Local** address printed by Vite. Keep the terminal open while using the app. Press **Ctrl+C** to stop both servers.
+Open the local URL printed by Vite. On the sign-in page, use either of the student demo shortcuts or enter `jane@example.com` with the password field blank.
 
-Students can sign in with their email. Organization admins and regular organization members use their email and password. Data and sessions reset when the API restarts. The shared reward catalog starts empty. To demonstrate a claim, Alex can add a reward and record an activity for the student. Claims deduct points and stock after the configured mail server accepts the confirmation. Supply the existing `Email` settings (Host, Port, Sender, Username, Password) through local configuration or .NET user secrets for live delivery.
+### Organization demo accounts
+
+Choose a password for this local checkout. Set it through .NET user secrets before starting the app:
+
+```sh
+dotnet user-secrets set "Demo:OrganizationPassword" "<your-local-demo-password>" --project GroupOneProject/GroupOneProject.csproj
+```
+
+Restart the app and sign in with the password you chose and one of these addresses:
+
+| Organization | Admin sign-in |
+| --- | --- |
+| UNCC Volunteers | `volunteers-admin@example.com` |
+| Career Development | `career.admin@example.com` |
+| Chess Club | `checkmate@example.com` |
+| Code Eight | `programming@example.com` |
+
+The app stores demo data in memory. Reward confirmation emails require a locally configured SMTP service. Set `Email:Host`, `Email:Port`, `Email:Sender`, `Email:Username`, and `Email:Password` through .NET user secrets if you want to enable email delivery.
+
+## About this copy
+
+This portfolio copy preserves the team's development history with private information removed. Commit IDs differ from the class repository's IDs.
